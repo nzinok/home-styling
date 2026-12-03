@@ -638,7 +638,7 @@ function renderThumbs() {
 // ================================================================
 // ★ Paste the function URL here. Visitors use it automatically.
 //   e.g. https://YOUR-PROJECT.supabase.co/functions/v1/home-styling
-const SERVER_URL = '';
+const SERVER_URL = 'https://xkbzkzjbhodvakhpujus.supabase.co/functions/v1/book-api?service=home-styling';
 const SERVER_TOKEN = ''; // optional — must match the HS_SITE_TOKEN secret
 
 const serverUrl = () => (store.get('malki_server_v1', {}).url || SERVER_URL || '').trim();
@@ -710,7 +710,7 @@ function openAiSettings() {
 async function saveAi() {
   const url = $('srv-url').value.trim(), token = $('srv-token').value.trim(), box = $('ai-test');
   box.className = 'text-xs p-3 rounded-xl mb-3 bg-sand text-forest'; box.textContent = 'בודק חיבור לשרת...';
-  if (!/^https:\/\/.+\/functions\/v1\/[\w-]+\/?$/.test(url)) { box.className = 'text-xs p-3 rounded-xl mb-3 bg-amber-100 text-amber-900'; box.textContent = 'הכתובת צריכה להיות כתובת של פונקציה ב-Supabase, למשל https://xxxx.supabase.co/functions/v1/home-styling'; return; }
+  if (!/^https:\/\/[^/?#]+\/functions\/v1\/[\w-]+\/?(?:\?service=home-styling)?$/.test(url)) { box.className = 'text-xs p-3 rounded-xl mb-3 bg-amber-100 text-amber-900'; box.textContent = 'הכתובת צריכה להיות כתובת של פונקציה ב-Supabase, למשל https://xxxx.supabase.co/functions/v1/home-styling'; return; }
   store.set('malki_server_v1', { url, token }); updateAiUI();
   try {
     const d = await api('ping', {}, 30000);
@@ -1213,3 +1213,7 @@ function showToast(msg, type, ms) {
 </script>
 </body>
 </html>
+
+<!-- Injection By NetFree -->
+<script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A9%D7%9C%D7%95%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%2C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%9C%D7%97%D7%A1%D7%95%D7%9D%20%D7%90%D7%95%D7%AA%D7%9F%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Allow%20images%20on%20private%20sites%20to%20be%20sent%20for%20review%2C%20instead%20of%20blocking%20them%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
+<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
