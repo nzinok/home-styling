@@ -1072,8 +1072,9 @@ function doRefine() { const t = ($('refine-text').value || '').trim(); if (!t) {
 function downscale(src, maxW = 900, q = .75) {
   return new Promise(res => {
     if (!src) return res(null);
+    // Image from the server (2-day link): keep the link as is — never re-request it in CORS mode
+    if (/^https?:/.test(src)) return res(src);
     const i = new Image();
-    if (/^https?:/.test(src)) i.crossOrigin = 'anonymous'; // image from the server (2-day link)
     i.onload = () => {
       try { const s = Math.min(1, maxW / i.naturalWidth); const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }
       catch (e) { res(null); }
@@ -1153,7 +1154,7 @@ ${P.tips.length ? `<h2>טיפים</h2><ul>${P.tips.map(t => `<li>${esc(t)}</li>`
 }
 async function downloadAfter() {
   let href = S.afterImg, temp = false;
-  if (/^https?:/.test(href)) { try { href = URL.createObjectURL(await (await fetch(href)).blob()); temp = true; } catch (e) { window.open(S.afterImg, '_blank', 'noopener'); return; } }
+  if (/^https?:/.test(href)) { window.open(href, '_blank', 'noopener'); return; } // opens the image; save it from there
   const a = document.createElement('a'); a.href = href; a.download = 'hadmaya.png'; document.body.appendChild(a); a.click(); a.remove();
   if (temp) setTimeout(() => URL.revokeObjectURL(href), 2000);
 }
