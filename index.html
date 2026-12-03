@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הבית שלכם — תוכנית הלבשה אדריכלית מהתכנון ועד הביצוע | מלכי יורמן</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    if (window.tailwind) tailwind.config = {
+      theme: { extend: {
+        colors: { cream:'#FAF8F5', sand:'#F0EBE1', sandDark:'#E3DBC9', forest:'#1F3A32', forestLight:'#2D5247', gold:'#B89B5E', goldLight:'#D4BC88', charcoal:'#222423', muted:'#646866' },
+        fontFamily: { sans:['Heebo','sans-serif'], serif:['"Frank Ruhl Libre"','serif'] },
+        boxShadow: { soft:'0 10px 30px -10px rgba(31,58,50,.10)', card:'0 4px 20px -2px rgba(31,58,50,.07)', glow:'0 0 0 1px rgba(184,155,94,.35), 0 12px 40px -12px rgba(184,155,94,.45)' }
+      } }
+    }
+  </script>
+  <style>
+    body { background:#FAF8F5; color:#222423; font-family:'Heebo',sans-serif; overflow-x:hidden; }
+    ::-webkit-scrollbar { width:8px; } ::-webkit-scrollbar-thumb { background:#D4BC88; border-radius:9999px; }
+    .tech-grid { background-image: linear-gradient(rgba(31,58,50,.05) 1px,transparent 1px), linear-gradient(90deg,rgba(31,58,50,.05) 1px,transparent 1px); background-size:36px 36px; mask-image:radial-gradient(ellipse at center,black 35%,transparent 75%); -webkit-mask-image:radial-gradient(ellipse at center,black 35%,transparent 75%); }
+    @keyframes scanline { 0%{top:-20%} 100%{top:110%} }
+    .scan-beam { position:absolute; left:0; right:0; height:22%; background:linear-gradient(180deg,transparent,rgba(212,188,136,.35),transparent); animation:scanline 2.8s linear infinite; pointer-events:none; }
+    @keyframes pulseRing { 0%{box-shadow:0 0 0 0 rgba(184,155,94,.7)} 70%{box-shadow:0 0 0 10px rgba(184,155,94,0)} 100%{box-shadow:0 0 0 0 rgba(184,155,94,0)} }
+    .pin { position:absolute; transform:translate(-50%,-50%); animation:pulseRing 2.5s infinite; }
+    .pin.active { background:#1F3A32 !important; color:#FAF8F5 !important; transform:translate(-50%,-50%) scale(1.25); z-index:5; }
+    .ba { user-select:none; -webkit-user-select:none; touch-action:pan-y; }
+    .tab-btn.active { background:#1F3A32; color:#FAF8F5; border-color:#1F3A32; }
+    .dz-active { border-color:#1F3A32 !important; background:#F0EBE1 !important; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    .fade-up { animation:fadeUp .5s ease both; }
+    .step-dot.done { background:#B89B5E; color:#1F3A32; } .step-dot.active { background:#FAF8F5; color:#1F3A32; box-shadow:0 0 0 4px rgba(212,188,136,.35); }
+    input[type=checkbox].chk { width:1.1rem; height:1.1rem; accent-color:#1F3A32; cursor:pointer; }
+    @media print {
+      header, footer, #hero, #how, #wizard, #finder, #pricing, #loading, .no-print, #toasts, .modal { display:none !important; }
+      #results { display:block !important; margin:0 !important; }
+      .tab-panel { display:block !important; page-break-inside:auto; }
+      body { background:#fff !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-cream">
+<div id="toasts" class="fixed bottom-5 left-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- ========== HEADER ========== -->
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sandDark/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+    <a href="#" class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center border border-gold/50 shrink-0"><i class="fa-solid fa-compass-drafting text-gold"></i></div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-serif text-sm sm:text-xl font-bold text-forest leading-tight truncate">הבית שלכם — תוכנית הלבשה אדריכלית</span>
+        <span class="text-[11px] sm:text-xs text-muted truncate">מבית משרד האדריכלות ועיצוב הפנים של מלכי יורמן</span>
+      </div>
+    </a>
+    <nav class="hidden xl:flex items-center gap-6 text-sm font-medium">
+      <a href="#how" class="hover:text-gold">איך זה עובד</a>
+      <a href="#wizard" class="hover:text-gold">בניית תוכנית</a>
+      <a href="#finder" class="hover:text-gold">איתור מוצרים</a>
+      <a href="#pricing" class="hover:text-gold">ליווי אישי</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white text-forest border border-sandDark text-xs font-semibold hover:border-forest">
+        <span id="ai-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><i class="fa-solid fa-microchip text-gold"></i><span id="ai-label" class="hidden sm:inline">חיבור AI</span>
+      </button>
+      <button type="button" onclick="openProjects()" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-sand text-forest border border-gold/50 text-xs font-semibold hover:bg-sandDark">
+        <i class="fa-solid fa-folder-open text-gold"></i><span class="hidden sm:inline">הפרויקטים שלי</span><span id="proj-badge" class="px-1.5 rounded-full bg-forest text-cream text-[10px] font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="hero" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-20 border-b border-sandDark/50">
+  <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sand/70 blur-3xl pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 text-center lg:text-right space-y-6 fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest text-cream text-xs sm:text-sm shadow-glow">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span><span>ניתוח תמונה בבינה מלאכותית • תוכנית אישית לחדר שלכם</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-forest leading-tight">
+          מהתמונה של החדר —
+          <span class="block text-2xl sm:text-3xl lg:text-4xl font-normal text-gold mt-2">לתוכנית עבודה מלאה: מה לשנות, מה לקנות, איפה, ואיך לבצע.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          המערכת מסתכלת על התמונה שלכם, מזהה את הרהיטים, האור והבעיות בחדר, ובונה תוכנית אדריכלית: אבחון, קונספט ופלטה, שינויי העמדה, רשימת קניות עם מידות וקישורים לחנויות, הדרכות עשה-זאת-בעצמך, ושלבי ביצוע עם מעקב התקדמות.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <a href="#wizard" class="px-7 py-4 rounded-2xl bg-forest text-cream font-semibold hover:bg-forestLight shadow-soft flex items-center justify-center gap-3"><span>בנו תוכנית לחדר שלכם</span><i class="fa-solid fa-wand-magic-sparkles text-gold"></i></a>
+          <button type="button" onclick="loadDemo()" class="px-6 py-4 rounded-2xl bg-cream text-forest border-2 border-forest/20 font-semibold hover:bg-sand flex items-center justify-center gap-2.5"><i class="fa-solid fa-eye text-gold"></i><span>הצגת תוכנית לדוגמה</span></button>
+        </div>
+      </div>
+      <div class="lg:col-span-5 fade-up" style="animation-delay:.15s">
+        <div class="rounded-3xl bg-sand p-4 sm:p-5 border border-gold/30 shadow-soft">
+          <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-charcoal">
+            <img id="hero-img" class="w-full h-full object-cover" alt="" />
+            <div class="scan-beam"></div>
+            <div id="hero-pins" class="absolute inset-0"></div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+            <div class="bg-cream rounded-xl p-2 border border-sandDark"><div class="font-bold text-forest text-sm">אבחון</div>מה יש ומה מפריע</div>
+            <div class="bg-cream rounded-xl p-2 border border-sandDark"><div class="font-bold text-forest text-sm">תוכנית</div>מה לקנות ואיפה</div>
+            <div class="bg-cream rounded-xl p-2 border border-sandDark"><div class="font-bold text-forest text-sm">ביצוע</div>שלב אחרי שלב</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW ========== -->
+<section id="how" class="py-14 bg-sand/50 border-b border-sandDark/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-semibold tracking-widest text-gold">המסלול המלא</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">מהתכנון ועד הביצוע — בחמישה שלבים</h2>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
+      <div class="bg-white rounded-2xl p-5 border border-sandDark shadow-card"><i class="fa-solid fa-camera text-gold text-2xl"></i><div class="font-bold text-forest mt-2">1. צילום</div><div class="text-xs text-muted mt-1">תמונה או כמה זוויות של החדר, ומידות אם יש</div></div>
+      <div class="bg-white rounded-2xl p-5 border border-sandDark shadow-card"><i class="fa-solid fa-magnifying-glass-chart text-gold text-2xl"></i><div class="font-bold text-forest mt-2">2. אבחון</div><div class="text-xs text-muted mt-1">זיהוי רהיטים, אור, צבעים ובעיות תנועה</div></div>
+      <div class="bg-white rounded-2xl p-5 border border-sandDark shadow-card"><i class="fa-solid fa-palette text-gold text-2xl"></i><div class="font-bold text-forest mt-2">3. קונספט</div><div class="text-xs text-muted mt-1">רעיון מרכזי, פלטה ושינויי העמדה</div></div>
+      <div class="bg-white rounded-2xl p-5 border border-sandDark shadow-card"><i class="fa-solid fa-cart-shopping text-gold text-2xl"></i><div class="font-bold text-forest mt-2">4. רכש</div><div class="text-xs text-muted mt-1">מפרט, מידות וכמויות + קישורים ל-4 חנויות</div></div>
+      <div class="bg-white rounded-2xl p-5 border border-sandDark shadow-card col-span-2 lg:col-span-1"><i class="fa-solid fa-list-check text-gold text-2xl"></i><div class="font-bold text-forest mt-2">5. ביצוע</div><div class="text-xs text-muted mt-1">שלבי עבודה, כלים, הדרכות ומעקב התקדמות</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WIZARD ========== -->
+<section id="wizard" class="py-16 border-b border-sandDark/60">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">בניית התוכנית לחדר שלכם</h2>
+      <p class="text-muted text-sm sm:text-base mt-2">ככל שתספרו יותר — התוכנית תהיה מדויקת יותר.</p>
+    </div>
+
+    <div id="ai-banner" class="hidden mb-6 p-5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div><b>שרת ה-AI עדיין לא מחובר.</b><br><span class="text-xs">בינתיים אפשר לצפות בתוכנית לדוגמה. בעל האתר: לחצו "חיבור שרת" והדביקו את כתובת הפונקציה ב-Supabase.</span></div>
+      <button type="button" onclick="openAiSettings()" class="shrink-0 px-4 py-2.5 rounded-xl bg-forest text-cream font-semibold text-sm">חיבור שרת</button>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-sandDark shadow-soft overflow-hidden">
+      <!-- step 1 -->
+      <div class="p-6 sm:p-10 border-b border-sandDark/70">
+        <div class="flex items-center gap-3 mb-6"><span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center">1</span><h3 class="font-serif text-xl sm:text-2xl font-bold text-forest">החדר — תמונות, סוג ומידות</h3></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-3">
+            <div id="dz" onclick="pickFiles()" ondragover="event.preventDefault();this.classList.add('dz-active')" ondragleave="this.classList.remove('dz-active')" ondrop="dropFiles(event)"
+              class="relative w-full aspect-[16/10] rounded-2xl border-2 border-dashed border-gold/70 bg-cream hover:bg-sand/40 cursor-pointer overflow-hidden group transition">
+              <img id="dz-img" class="w-full h-full object-cover hidden" alt="" />
+              <div id="dz-empty" class="absolute inset-0 flex flex-col items-center justify-center text-forest p-4 text-center">
+                <div class="w-14 h-14 rounded-full bg-forest text-gold flex items-center justify-center mb-3 group-hover:scale-105 transition"><i class="fa-solid fa-cloud-arrow-up text-xl"></i></div>
+                <span class="font-bold">לחצו או גררו תמונות של החדר</span>
+                <span class="text-xs text-muted mt-1">עד 4 זוויות • צלמו מהפינה, בגובה העיניים, באור יום</span>
+              </div>
+              <div id="dz-busy" class="hidden absolute inset-0 bg-forest/85 text-cream flex-col items-center justify-center"><div class="w-10 h-10 rounded-full border-4 border-gold/30 border-t-gold animate-spin mb-2"></div><span id="dz-busy-text" class="text-sm font-bold">מעבד...</span></div>
+            </div>
+            <input id="file-input" type="file" accept="image/*" multiple class="hidden" onchange="onFiles(this.files); this.value=''" />
+            <div id="thumbs" class="grid grid-cols-4 gap-2"></div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-muted">אין תמונה בהישג יד? נסו חדר הדגמה:</span>
+              <span id="sample-chips" class="flex flex-wrap gap-1.5"></span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-forest mb-2">סוג החלל</label>
+              <div id="room-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-forest mb-2">מידות החדר בס"מ <span class="text-muted font-normal">(לא חובה, משפר דיוק)</span></label>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="dim-l" type="number" min="0" placeholder="אורך" class="px-3 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest" />
+                <input id="dim-w" type="number" min="0" placeholder="רוחב" class="px-3 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest" />
+                <input id="dim-h" type="number" min="0" placeholder="גובה תקרה" class="px-3 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-forest mb-2">מה בכל מקרה נשאר בחדר?</label>
+              <input id="keep" type="text" placeholder="למשל: הספה האפורה, הספרייה, שולחן האוכל" class="w-full px-4 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="p-6 sm:p-10 border-b border-sandDark/70 bg-cream/40">
+        <div class="flex items-center gap-3 mb-6"><span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center">2</span><h3 class="font-serif text-xl sm:text-2xl font-bold text-forest">תקציב וסגנון</h3></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <label class="block text-sm font-semibold text-forest mb-2">תקציב כולל לשדרוג</label>
+            <div class="flex items-center gap-3 mb-3">
+              <input id="budget" type="number" min="0" step="50" value="600" oninput="syncBudget()" class="w-32 px-3 py-2 rounded-xl border border-forest/30 font-bold text-forest text-xl text-center focus:outline-none focus:border-forest" />
+              <span class="font-bold text-forest text-lg">₪</span>
+              <span id="budget-hint" class="text-xs text-muted"></span>
+            </div>
+            <div id="budget-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-forest mb-2">כיוון עיצובי</label>
+            <div id="style-chips" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="p-6 sm:p-10">
+        <div class="flex items-center gap-3 mb-6"><span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center">3</span><h3 class="font-serif text-xl sm:text-2xl font-bold text-forest">מי גר כאן ומה חשוב לכם</h3></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <label class="block text-sm font-semibold text-forest mb-2">אופי הבית (סמנו מה שרלוונטי)</label>
+            <div id="life-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-forest mb-2">מה מפריע לכם בחדר היום?</label>
+              <textarea id="problems" rows="2" placeholder="למשל: חשוך, צפוף, אין איפה לשים דברים, הספה מוכתמת..." class="w-full px-4 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-forest mb-2">איך הייתם רוצים שהחדר ירגיש?</label>
+              <textarea id="goals" rows="2" placeholder="למשל: מרווח ומואר, חמים לאירוח משפחתי, מסודר ושקט..." class="w-full px-4 py-2.5 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-sandDark flex flex-col sm:flex-row items-center justify-between gap-4">
+          <label class="flex items-center gap-2 text-sm text-forest"><input id="want-image" type="checkbox" class="chk" checked /> להפיק גם הדמיית "אחרי" של החדר</label>
+          <button type="button" id="go-btn" onclick="generatePlan()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-forest text-cream font-bold text-lg hover:bg-forestLight shadow-soft flex items-center justify-center gap-3 disabled:opacity-50">
+            <i class="fa-solid fa-compass-drafting text-gold"></i><span>בניית התוכנית האדריכלית</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading" class="hidden mt-12 p-8 sm:p-10 rounded-3xl bg-forest text-cream border border-gold/40 shadow-soft">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-charcoal border border-gold/40">
+          <img id="loading-img" class="w-full h-full object-cover opacity-80" alt="" /><div class="scan-beam"></div><div class="absolute inset-0 tech-grid opacity-60"></div>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4" id="loading-title">האדריכלית הדיגיטלית עובדת...</h3>
+          <ol id="loading-steps" class="space-y-3 text-sm">
+            <li class="flex items-center gap-3"><span class="step-dot w-7 h-7 rounded-full bg-cream/15 flex items-center justify-center text-xs font-bold">1</span>סריקת התמונה וזיהוי הרהיטים</li>
+            <li class="flex items-center gap-3"><span class="step-dot w-7 h-7 rounded-full bg-cream/15 flex items-center justify-center text-xs font-bold">2</span>אבחון אור, תנועה ופרופורציות</li>
+            <li class="flex items-center gap-3"><span class="step-dot w-7 h-7 rounded-full bg-cream/15 flex items-center justify-center text-xs font-bold">3</span>בניית קונספט, רכש ושלבי ביצוע</li>
+            <li class="flex items-center gap-3"><span class="step-dot w-7 h-7 rounded-full bg-cream/15 flex items-center justify-center text-xs font-bold">4</span>הפקת הדמיה (אם זמינה)</li>
+          </ol>
+          <p class="text-cream/70 text-xs mt-5">זה לוקח בדרך כלל 20–60 שניות.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" class="hidden mt-14 space-y-6"></div>
+  </div>
+</section>
+
+<!-- ========== FINDER ========== -->
+<section id="finder" class="py-16 bg-sand/60 border-b border-sandDark/70">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">איתור מוצר בכל החנויות</h2>
+      <p class="text-muted text-sm mt-2">כתבו מה אתם מחפשים בעברית — נבנה חיפוש מדויק בעליאקספרס (באנגלית), איקאה, זאפ וגוגל שופינג.</p>
+    </div>
+    <div class="bg-white rounded-3xl p-6 border border-gold/40 shadow-soft space-y-4">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="find-input" type="text" placeholder="למשל: מנורת קיר נטענת בגוון זהב" onkeydown="if(event.key==='Enter') runFinder()"
+          class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-sandDark bg-cream/60 focus:outline-none focus:border-forest" />
+        <button type="button" onclick="runFinder()" class="px-6 py-3.5 rounded-2xl bg-forest text-cream font-bold hover:bg-forestLight">חיפוש</button>
+      </div>
+      <div id="find-out" class="hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING / CONTACT ========== -->
+<section id="pricing" class="py-16 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-semibold tracking-widest text-gold">כשצריך יד מקצועית</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">ליווי אישי של משרד האדריכלות</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-sandDark shadow-card flex flex-col justify-between">
+        <div><h3 class="font-serif text-xl font-bold text-forest">בדיקת תוכנית</h3><div class="font-serif text-4xl font-bold text-forest my-3">49 ₪</div>
+        <p class="text-sm text-muted mb-5">אדריכלית עוברת על התוכנית שהמערכת הפיקה, מתקנת ומאשרת לפני שקונים.</p></div>
+        <button type="button" onclick="openLead('בדיקת תוכנית (49 ₪)')" class="py-3 rounded-xl border border-forest text-forest font-semibold hover:bg-forest hover:text-cream transition">הזמנה</button>
+      </div>
+      <div class="bg-forest text-cream p-6 rounded-3xl border-2 border-gold shadow-soft flex flex-col justify-between relative">
+        <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-gold text-forest text-xs font-bold">הכי מבוקש</span>
+        <div><h3 class="font-serif text-xl font-bold">שיחת ייעוץ בווידאו</h3><div class="font-serif text-4xl font-bold text-gold my-3">190 ₪</div>
+        <p class="text-sm text-cream/85 mb-5">45 דקות מול אדריכלית, עם התוכנית והתמונות שלכם, כולל סיכום כתוב.</p></div>
+        <button type="button" onclick="openLead('שיחת ייעוץ בווידאו (190 ₪)')" class="py-3 rounded-xl bg-gold text-forest font-bold hover:bg-goldLight transition">תיאום שיחה</button>
+      </div>
+      <div class="bg-white p-6 rounded-3xl border border-sandDark shadow-card flex flex-col justify-between">
+        <div><h3 class="font-serif text-xl font-bold text-forest">תכנון פנים מלא</h3><div class="font-serif text-2xl font-bold text-forest my-3">לפי הצעת מחיר</div>
+        <p class="text-sm text-muted mb-5">שיפוץ, חלוקה מחדש, נגרות בהתאמה אישית וליווי ביצוע.</p></div>
+        <button type="button" onclick="openLead('תכנון פנים מלא')" class="py-3 rounded-xl border border-forest text-forest font-semibold hover:bg-forest hover:text-cream transition">השארת פרטים</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-forest text-cream py-10 border-t border-gold/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/70">
+    <div>© <span id="year"></span> משרד האדריכלות ועיצוב הפנים של מלכי יורמן. כל הזכויות שמורות.</div>
+    <div>המחירים בתוכנית הם הערכה. מחיר וזמינות בפועל — באתרי הספקים.</div>
+  </div>
+</footer>
+
+<!-- ========== MODALS ========== -->
+<div id="m-ai" class="modal fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal('m-ai')">
+  <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-gold shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <button type="button" onclick="closeModal('m-ai')" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-sand flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="font-serif text-2xl font-bold text-forest mb-2">חיבור שרת ה-AI</h3>
+    <p class="text-sm text-muted mb-4">כל הקריאות ל-Gemini עוברות דרך פונקציה ב-Supabase. מפתח ה-API נשמר רק שם, ואף גולש לא רואה אותו.</p>
+    <label class="block text-xs font-semibold text-forest mb-1">כתובת הפונקציה</label>
+    <input id="srv-url" type="url" dir="ltr" placeholder="https://xxxx.supabase.co/functions/v1/home-styling" class="w-full px-4 py-2.5 rounded-xl border border-sandDark bg-white text-xs font-mono focus:outline-none focus:border-forest mb-3" />
+    <label class="block text-xs font-semibold text-forest mb-1">סיסמת אתר (HS_SITE_TOKEN) <span class="text-muted font-normal">— רק אם הגדרתם</span></label>
+    <input id="srv-token" type="password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl border border-sandDark bg-white text-sm font-mono focus:outline-none focus:border-forest mb-3" />
+    <div id="ai-test" class="hidden text-xs p-3 rounded-xl mb-3"></div>
+    <div class="flex gap-2">
+      <button type="button" onclick="saveAi()" class="flex-1 py-3 rounded-xl bg-forest text-cream font-bold">בדיקה ושמירה</button>
+      <button type="button" onclick="clearAi()" class="px-4 py-3 rounded-xl bg-white border border-sandDark text-red-600 font-semibold">ניקוי</button>
+    </div>
+    <p class="text-[11px] text-muted mt-3">לפרסום האתר לגולשים: הדביקו את הכתובת בקוד, במשתנה <span dir="ltr">SERVER_URL</span>, וכך כולם יתחברו אוטומטית.</p>
+  </div>
+</div>
+
+<div id="m-proj" class="modal fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal('m-proj')">
+  <div class="bg-cream rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-gold shadow-2xl relative max-h-[85vh] flex flex-col">
+    <button type="button" onclick="closeModal('m-proj')" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-sand flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="font-serif text-2xl font-bold text-forest">הפרויקטים שלי</h3>
+    <p class="text-xs text-muted mb-4">נשמרים בדפדפן הזה, כולל התקדמות הביצוע ומה כבר נקנה.</p>
+    <div id="proj-list" class="flex-1 overflow-y-auto space-y-3"></div>
+  </div>
+</div>
+
+<div id="m-lead" class="modal fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal('m-lead')">
+  <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 border border-gold shadow-2xl relative">
+    <button type="button" onclick="closeModal('m-lead')" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-sand flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="lead-title" class="font-serif text-2xl font-bold text-forest mb-4">השארת פרטים</h3>
+    <form onsubmit="submitLead(event)" class="space-y-3">
+      <input name="name" required placeholder="שם מלא" class="w-full px-4 py-2.5 rounded-xl border border-sandDark bg-white text-sm" />
+      <input name="phone" type="tel" required pattern="[0-9\-\s+]{9,}" placeholder="טלפון" class="w-full px-4 py-2.5 rounded-xl border border-sandDark bg-white text-sm text-right" />
+      <textarea name="notes" rows="2" placeholder="על איזה חלל מדובר?" class="w-full px-4 py-2.5 rounded-xl border border-sandDark bg-white text-sm"></textarea>
+      <label class="flex items-center gap-2 text-xs text-forest"><input name="attach" type="checkbox" class="chk" checked /> לצרף את התוכנית הנוכחית לפנייה</label>
+      <button class="w-full py-3.5 rounded-xl bg-forest text-cream font-bold">שליחה</button>
+    </form>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ================================================================
+// UTILITIES
+// ================================================================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const shekel = n => (Math.round(+n || 0)).toLocaleString('he-IL') + ' ₪';
+
+const STORES = {
+  ali:    { label: 'עליאקספרס', icon: 'fa-bag-shopping', url: q => `https://www.aliexpress.com/w/wholesale-${encodeURIComponent(String(q).trim().toLowerCase().replace(/\s+/g, '-'))}.html?SortType=total_tranpro_desc` },
+  ikea:   { label: 'איקאה',     icon: 'fa-couch',        url: q => `https://www.ikea.com/il/he/search/?q=${encodeURIComponent(q)}` },
+  zap:    { label: 'זאפ',       icon: 'fa-scale-balanced', url: q => `https://www.zap.co.il/search.aspx?keyword=${encodeURIComponent(q)}` },
+  google: { label: 'גוגל שופינג', icon: 'fa-magnifying-glass', url: q => `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(q)}` }
+};
+function storeLinks(qEn, qHe, small) {
+  const cls = small ? 'px-2 py-1 text-[11px]' : 'px-3 py-2 text-xs';
+  const mk = (k, q) => q ? `<a href="${STORES[k].url(q)}" target="_blank" rel="noopener noreferrer" class="${cls} rounded-lg bg-white border border-sandDark hover:border-forest text-forest font-semibold inline-flex items-center gap-1.5"><i class="fa-solid ${STORES[k].icon} text-gold"></i>${STORES[k].label}</a>` : '';
+  return mk('ali', qEn) + mk('ikea', qHe) + mk('zap', qHe) + mk('google', qHe || qEn);
+}
+
+// ================================================================
+// OPTIONS
+// ================================================================
+const ROOMS = [
+  { key: 'living', name: 'סלון' }, { key: 'dining', name: 'פינת אוכל' }, { key: 'bedroom', name: 'חדר שינה' },
+  { key: 'kids', name: 'חדר ילדים' }, { key: 'entryway', name: 'מבואה / פינת עבודה' }, { key: 'balcony', name: 'מרפסת' },
+  { key: 'kitchen', name: 'מטבח' }, { key: 'other', name: 'אחר' }
+];
+const STYLES = [
+  { name: 'שהאדריכלית תבחר', desc: 'לפי מה שמתאים לחדר' }, { name: 'קלאסי מכובד', desc: 'פליז, טקסטיל עשיר' },
+  { name: 'חמים ומשפחתי', desc: 'עץ טבעי, רך ומזמין' }, { name: 'נורדי מואר', desc: 'בהיר, פשתן, עץ בהיר' },
+  { name: 'מודרני נקי', desc: 'קווים ישרים, מינימליזם' }, { name: 'ים-תיכוני רך', desc: 'טרקוטה, קש, לבן חם' }
+];
+const LIFE = ['ילדים קטנים', 'דירה שכורה — בלי קידוחים', 'אירוח משפחתי גדול בשבתות וחגים', 'הרבה ספרים', 'מחסור במקום אחסון', 'עבודה מהבית', 'עדיפות לעשה-זאת-בעצמך'];
+const BUDGETS = [0, 300, 600, 1000, 2000, 3500, 6000];
+
+// ================================================================
+// STATE
+// ================================================================
+const S = {
+  images: [],                 // dataURLs (≤4)
+  sampleKey: null,
+  room: 'living', style: STYLES[0].name, life: [],
+  plan: null, afterImg: null, imgError: null,
+  progress: {}, bought: {}, unchecked: {},
+  projectId: null, previousConcepts: [], busy: false, isDemo: false
+};
+const sampleImages = {};
+
+// ================================================================
+// SAMPLE ROOMS (drawn locally)
+// ================================================================
+function poly(ctx, pts, fill) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+function rr(ctx, x, y, w, h, r, fill) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
+function shadow(ctx, blur = 18, oy = 8, a = .25) { ctx.shadowColor = `rgba(0,0,0,${a})`; ctx.shadowBlur = blur; ctx.shadowOffsetY = oy; }
+function noShadow(ctx) { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+
+function drawSampleRoom(key) {
+  const W = 1000, H = 750;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const BX1 = 170, BX2 = 830, BY1 = 80, BY2 = 520;
+
+  poly(ctx, [[0,0],[W,0],[BX2,BY1],[BX1,BY1]], '#F3F0EA');
+  poly(ctx, [[0,0],[BX1,BY1],[BX1,BY2],[0,H]], '#DAD3C6');
+  poly(ctx, [[W,0],[BX2,BY1],[BX2,BY2],[W,H]], '#D3CBBD');
+
+  if (key === 'balcony') {
+    const sky = ctx.createLinearGradient(0, BY1, 0, BY2);
+    sky.addColorStop(0, '#9CC3DE'); sky.addColorStop(1, '#E4EEF2');
+    ctx.fillStyle = sky; ctx.fillRect(BX1, BY1, BX2 - BX1, BY2 - BY1);
+    poly(ctx, [[BX1,330],[320,280],[470,320],[620,270],[BX2,310],[BX2,BY2],[BX1,BY2]], '#9FB29A');
+    poly(ctx, [[BX1,380],[360,350],[560,375],[BX2,345],[BX2,BY2],[BX1,BY2]], '#82987F');
+  } else {
+    ctx.fillStyle = '#E7E1D5'; ctx.fillRect(BX1, BY1, BX2 - BX1, BY2 - BY1);
+  }
+
+  // floor
+  const floorGrad = ctx.createLinearGradient(0, BY2, 0, H);
+  if (key === 'balcony') { floorGrad.addColorStop(0, '#CFC7BA'); floorGrad.addColorStop(1, '#B7AE9F'); }
+  else { floorGrad.addColorStop(0, '#B88F66'); floorGrad.addColorStop(1, '#94694A'); }
+  poly(ctx, [[BX1,BY2],[BX2,BY2],[W,H],[0,H]], floorGrad);
+  ctx.strokeStyle = key === 'balcony' ? 'rgba(0,0,0,.10)' : 'rgba(60,35,20,.18)'; ctx.lineWidth = 1.5;
+  for (let i = 0; i <= 12; i++) { ctx.beginPath(); ctx.moveTo(BX1 + i * (BX2 - BX1) / 12, BY2); ctx.lineTo(i * W / 12, H); ctx.stroke(); }
+  if (key === 'balcony') { for (let y = 560; y < H; y += 55) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } }
+
+  // baseboard
+  if (key !== 'balcony') { ctx.fillStyle = '#F7F4EE'; ctx.fillRect(BX1, BY2 - 10, BX2 - BX1, 10); }
+
+  // window
+  if (key !== 'balcony' && key !== 'entryway') {
+    const wx = 205, wy = 130, ww = 180, wh = 230;
+    const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#A9CBE3'); g.addColorStop(1, '#EAF2F5');
+    rr(ctx, wx - 8, wy - 8, ww + 16, wh + 16, 4, '#FFFFFF');
+    ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(wx + ww / 2 - 3, wy, 6, wh); ctx.fillRect(wx, wy + wh * 0.45, ww, 6);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; poly(ctx, [[wx + 20, wy + wh], [wx + 70, wy], [wx + 100, wy], [wx + 50, wy + wh]], 'rgba(255,255,255,.25)');
+  }
+
+  ctx.save();
+  switch (key) {
+    case 'living': {
+      shadow(ctx);
+      rr(ctx, 255, 335, 370, 80, 16, '#7E827D');
+      rr(ctx, 240, 400, 400, 72, 12, '#6E726D');
+      rr(ctx, 222, 352, 42, 122, 14, '#747873'); rr(ctx, 616, 352, 42, 122, 14, '#747873');
+      noShadow(ctx);
+      ctx.fillStyle = '#3B2E25'; ctx.fillRect(250, 472, 8, 18); ctx.fillRect(622, 472, 8, 18);
+      shadow(ctx, 12, 6, .2); rr(ctx, 680, 438, 135, 74, 6, '#5D4636'); noShadow(ctx);
+      ctx.fillStyle = '#4B382B'; ctx.fillRect(690, 470, 115, 2);
+      rr(ctx, 695, 322, 108, 64, 4, '#1C1E1D');
+      shadow(ctx, 14, 8, .25); poly(ctx, [[360,560],[580,560],[600,600],[340,600]], '#6B4F3A'); noShadow(ctx);
+      break;
+    }
+    case 'dining': {
+      ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(500, BY1 - 40); ctx.lineTo(500, 220); ctx.stroke();
+      poly(ctx, [[460,250],[540,250],[520,220],[480,220]], '#2F2F2F');
+      ctx.fillStyle = 'rgba(255,230,170,.25)'; ctx.beginPath(); ctx.ellipse(500, 260, 60, 14, 0, 0, Math.PI * 2); ctx.fill();
+      for (const x of [360, 460, 560, 640]) { shadow(ctx, 8, 4, .2); rr(ctx, x - 25, 370, 50, 90, 8, '#9A7B5E'); }
+      noShadow(ctx);
+      shadow(ctx, 18, 10, .3); poly(ctx, [[310,450],[690,450],[730,500],[270,500]], '#7A5A40'); noShadow(ctx);
+      ctx.fillStyle = '#5E4430'; ctx.fillRect(285, 500, 12, 80); ctx.fillRect(703, 500, 12, 80); ctx.fillRect(330, 500, 10, 55); ctx.fillRect(660, 500, 10, 55);
+      for (const x of [380, 620]) { shadow(ctx, 10, 6, .25); rr(ctx, x - 35, 520, 70, 110, 10, '#8C6D50'); }
+      noShadow(ctx);
+      break;
+    }
+    case 'bedroom': {
+      shadow(ctx, 14, 6, .2); rr(ctx, 330, 290, 340, 140, 14, '#8F8577');
+      poly(ctx, [[320,420],[680,420],[745,565],[255,565]], '#F2EFE9');
+      poly(ctx, [[298,480],[702,480],[745,565],[255,565]], '#C9C2B6'); noShadow(ctx);
+      rr(ctx, 360, 385, 120, 42, 14, '#FFFFFF'); rr(ctx, 520, 385, 120, 42, 14, '#FFFFFF');
+      shadow(ctx, 10, 5, .2); rr(ctx, 250, 430, 62, 70, 6, '#6E5641'); rr(ctx, 688, 430, 62, 70, 6, '#6E5641'); noShadow(ctx);
+      rr(ctx, 268, 398, 26, 32, 4, '#E8DCC4'); rr(ctx, 706, 398, 26, 32, 4, '#E8DCC4');
+      shadow(ctx, 10, 4, .2); rr(ctx, 720, 160, 95, 330, 6, '#CFC4B2'); noShadow(ctx);
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(766, 165, 2, 320);
+      break;
+    }
+    case 'kids': {
+      shadow(ctx, 12, 6, .2); rr(ctx, 190, 400, 250, 110, 10, '#EDE7DD'); noShadow(ctx);
+      rr(ctx, 200, 430, 235, 60, 8, '#9BB7C9'); rr(ctx, 205, 405, 70, 30, 10, '#FFFFFF');
+      ctx.fillStyle = '#B89B5E'; ctx.fillRect(190, 360, 12, 150); ctx.fillRect(428, 380, 12, 130);
+      shadow(ctx, 12, 6, .2); rr(ctx, 600, 260, 200, 250, 6, '#E9E2D4'); noShadow(ctx);
+      ctx.fillStyle = '#C8BDA8'; for (let i = 1; i < 4; i++) ctx.fillRect(600, 260 + i * 62, 200, 4);
+      const boxColors = ['#E07A5F', '#81B29A', '#F2CC8F', '#3D5A80', '#E07A5F', '#F2CC8F'];
+      boxColors.forEach((col, i) => rr(ctx, 612 + (i % 2) * 92, 272 + Math.floor(i / 2) * 62, 82, 50, 4, col));
+      ctx.fillStyle = '#F2CC8F'; ctx.beginPath(); ctx.arc(520, 620, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#81B29A'; rr(ctx, 450, 600, 40, 40, 4, '#81B29A');
+      break;
+    }
+    case 'entryway': {
+      shadow(ctx, 10, 4, .2); rr(ctx, 600, 190, 130, 330, 4, '#8A6A4C'); noShadow(ctx);
+      ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 2; ctx.strokeRect(615, 210, 100, 130); ctx.strokeRect(615, 360, 100, 140);
+      ctx.fillStyle = '#C9A86A'; ctx.beginPath(); ctx.arc(712, 360, 6, 0, Math.PI * 2); ctx.fill();
+      shadow(ctx, 12, 6, .25); rr(ctx, 230, 420, 240, 16, 3, '#5D4636'); noShadow(ctx);
+      ctx.fillStyle = '#4A372A'; ctx.fillRect(240, 436, 8, 84); ctx.fillRect(452, 436, 8, 84);
+      rr(ctx, 260, 360, 34, 60, 6, '#E8DCC4'); poly(ctx, [[250,360],[304,360],[292,330],[262,330]], '#F5EFE3');
+      for (let i = 0; i < 3; i++) { rr(ctx, 330 + i * 40, 395 + (i % 2) * 8, 26, 25 - (i % 2) * 8, 3, ['#8A9A86','#C2A887','#6E5641'][i]); }
+      shadow(ctx, 10, 6, .2); rr(ctx, 400, 560, 230, 14, 3, '#A07E5E'); noShadow(ctx);
+      ctx.fillStyle = '#6E5641'; ctx.fillRect(410, 574, 8, 90); ctx.fillRect(612, 574, 8, 90);
+      rr(ctx, 470, 600, 70, 80, 8, '#3C3F3D');
+      break;
+    }
+    case 'balcony': {
+      ctx.fillStyle = '#4A4E4C';
+      ctx.fillRect(BX1, 380, BX2 - BX1, 7);
+      for (let x = BX1 + 10; x < BX2; x += 26) ctx.fillRect(x, 387, 4, BY2 - 387);
+      shadow(ctx, 12, 6, .25);
+      ctx.fillStyle = '#6E5641'; ctx.beginPath(); ctx.ellipse(500, 560, 70, 20, 0, 0, Math.PI * 2); ctx.fill();
+      noShadow(ctx);
+      ctx.fillStyle = '#5A4434'; ctx.fillRect(496, 560, 8, 70);
+      for (const x of [340, 660]) { shadow(ctx, 10, 6, .25); rr(ctx, x - 50, 520, 100, 20, 6, '#5A5F5C'); rr(ctx, x - 50, 450, 100, 75, 10, '#666B68'); noShadow(ctx); ctx.fillStyle = '#4A4E4C'; ctx.fillRect(x - 46, 540, 6, 70); ctx.fillRect(x + 40, 540, 6, 70); }
+      rr(ctx, 820, 470, 70, 80, 8, '#B5651D'); ctx.fillStyle = '#4F7A4A';
+      for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(855 + i * 12, 440 - Math.abs(i) * 6, 11, 36, i * 0.3, 0, Math.PI * 2); ctx.fill(); }
+      break;
+    }
+  }
+  ctx.restore();
+
+  // ambient vignette for realism
+  const vg = ctx.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 700);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.18)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  return c.toDataURL('image/jpeg', 0.9);
+}
+
+// ================================================================
+// INIT
+// ================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  $('year').textContent = new Date().getFullYear();
+  ['living','dining','bedroom','kids','entryway','balcony'].forEach(k => { sampleImages[k] = drawSampleRoom(k); });
+  renderChips(); syncBudget(); updateAiUI(); updateProjBadge(); heroAnim();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-ai','m-proj','m-lead'].forEach(closeModal); });
+  const cur = store.get('malki_current_v2', null);
+  if (cur && cur.plan) { restoreProject(cur, false); showToast('התוכנית האחרונה שלכם נטענה.'); }
+});
+
+function heroAnim() {
+  $('hero-img').src = sampleImages.living;
+  const pins = [[22,40,'וילון גבוה'],[30,57,'כריות בגוון הפלטה'],[66,24,'תמונה במרכז הקיר'],[52,86,'שטיח מתחת לרגלי הספה'],[86,66,'צמח בפינה הריקה']];
+  let i = 0;
+  setInterval(() => {
+    const [x, y, t] = pins[i % pins.length];
+    $('hero-pins').innerHTML = `<div class="pin w-8 h-8 rounded-full bg-gold text-forest font-bold text-xs border-2 border-white flex items-center justify-center" style="left:${x}%;top:${y}%">${(i % pins.length) + 1}</div>
+      <div class="absolute px-3 py-1.5 rounded-lg bg-forest/90 text-cream text-xs font-semibold fade-up" style="left:${clamp(x,15,75)}%;top:${clamp(y+7,8,88)}%;transform:translateX(-50%)">${t}</div>`;
+    i++;
+  }, 1800);
+}
+
+function chip(on, label, onclick, extra = '') {
+  return `<button type="button" onclick="${onclick}" class="px-3.5 py-2 rounded-xl text-sm border transition ${on ? 'bg-forest text-cream border-forest font-semibold' : 'bg-white text-forest border-sandDark hover:border-forest'} ${extra}">${label}</button>`;
+}
+function renderChips() {
+  $('room-chips').innerHTML = ROOMS.map(r => chip(S.room === r.key, esc(r.name), `S.room='${r.key}';renderChips()`)).join('');
+  $('style-chips').innerHTML = STYLES.map((s, i) => `<button type="button" onclick="S.style=STYLES[${i}].name;renderChips()" class="p-3 rounded-xl text-right border transition ${S.style === s.name ? 'border-2 border-forest bg-sand/60' : 'border-sandDark bg-white hover:border-forest'}"><div class="font-bold text-sm text-forest">${esc(s.name)}</div><div class="text-[11px] text-muted">${esc(s.desc)}</div></button>`).join('');
+  $('life-chips').innerHTML = LIFE.map((l, i) => chip(S.life.includes(l), esc(l), `toggleLife(${i})`, 'text-xs')).join('');
+  $('budget-chips').innerHTML = BUDGETS.map(b => chip(+$('budget').value === b, b === 0 ? 'בלי לקנות כלום' : shekel(b), `$('budget').value=${b};syncBudget()`, 'text-xs')).join('');
+  $('sample-chips').innerHTML = ['living','dining','bedroom','kids','entryway','balcony'].map(k => `<button type="button" onclick="useSample('${k}')" class="px-2 py-1 rounded-md ${S.sampleKey === k ? 'bg-forest text-cream' : 'bg-sand text-forest hover:bg-sandDark'}">${ROOMS.find(r => r.key === k).name}</button>`).join('');
+  renderThumbs();
+}
+function toggleLife(i) { const l = LIFE[i]; S.life = S.life.includes(l) ? S.life.filter(x => x !== l) : [...S.life, l]; renderChips(); }
+function syncBudget() {
+  const b = Math.max(0, +$('budget').value || 0);
+  $('budget-hint').textContent = b === 0 ? 'העמדה מחדש וניצול מה שיש' : b < 500 ? 'רענון: טקסטיל, תאורה, נוי' : b < 1500 ? 'הלבשה מלאה של החדר' : 'מהפך משמעותי';
+  $('budget-chips').querySelectorAll('button').forEach((btn, i) => {
+    const on = BUDGETS[i] === b;
+    btn.className = btn.className.replace(/bg-forest text-cream border-forest font-semibold|bg-white text-forest border-sandDark hover:border-forest/, on ? 'bg-forest text-cream border-forest font-semibold' : 'bg-white text-forest border-sandDark hover:border-forest');
+  });
+}
+
+// ================================================================
+// IMAGES
+// ================================================================
+function pickFiles() { $('file-input').click(); }
+function dropFiles(e) { e.preventDefault(); $('dz').classList.remove('dz-active'); if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); }
+function compress(file, maxSide = 1280, q = .85) {
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name)) return rej(new Error('format'));
+    const url = URL.createObjectURL(file); const img = new Image();
+    const t = setTimeout(() => rej(new Error('timeout')), 15000);
+    img.onload = () => { clearTimeout(t); const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => { clearTimeout(t); URL.revokeObjectURL(url); rej(new Error('decode')); };
+    img.src = url;
+  });
+}
+async function onFiles(list) {
+  const files = Array.from(list).slice(0, 4 - S.images.length);
+  if (S.sampleKey) { S.images = []; S.sampleKey = null; }
+  if (!files.length) { showToast('אפשר עד 4 תמונות. הסירו תמונה כדי להוסיף.', 'warn'); return; }
+  $('dz-busy').classList.remove('hidden'); $('dz-busy').classList.add('flex');
+  let fail = 0;
+  for (let i = 0; i < files.length; i++) {
+    $('dz-busy-text').textContent = `מעבד תמונה ${i + 1} מתוך ${files.length}...`;
+    try { S.images.push(await compress(files[i])); } catch (e) { fail++; }
+  }
+  $('dz-busy').classList.add('hidden'); $('dz-busy').classList.remove('flex');
+  if (fail) showToast('חלק מהקבצים לא נקראו. בתמונות HEIC מאייפון — שמרו כ-JPG.', 'warn');
+  renderChips();
+}
+function useSample(k) { S.images = [sampleImages[k]]; S.sampleKey = k; S.room = k; renderChips(); showToast('נבחר חדר הדגמה. לתוכנית אמיתית — העלו תמונה של החדר שלכם.'); }
+function removeImg(i, e) { e.stopPropagation(); S.images.splice(i, 1); if (!S.images.length) S.sampleKey = null; renderChips(); }
+function makeMain(i) { const [x] = S.images.splice(i, 1); S.images.unshift(x); renderThumbs(); }
+function renderThumbs() {
+  const has = S.images.length > 0;
+  $('dz-img').classList.toggle('hidden', !has); $('dz-empty').classList.toggle('hidden', has);
+  if (has) $('dz-img').src = S.images[0];
+  $('thumbs').innerHTML = S.images.map((src, i) => `<div onclick="makeMain(${i})" class="relative aspect-[4/3] rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-forest' : 'border-sandDark'} cursor-pointer">
+    <img src="${src}" class="w-full h-full object-cover" alt="" /><button type="button" onclick="removeImg(${i}, event)" class="absolute top-1 left-1 w-5 h-5 rounded-full bg-charcoal/80 text-white text-xs">×</button>
+    <span class="absolute bottom-1 right-1 px-1.5 rounded bg-forest/90 text-cream text-[10px]">${i === 0 ? 'ראשית' : 'זווית ' + (i + 1)}</span></div>`).join('') +
+    (has && S.images.length < 4 && !S.sampleKey ? `<button type="button" onclick="pickFiles()" class="aspect-[4/3] rounded-xl border-2 border-dashed border-gold/60 text-forest text-xs hover:bg-sand"><i class="fa-solid fa-plus text-gold"></i><br>זווית נוספת</button>` : '');
+}
+
+// ================================================================
+// SERVER (Supabase Edge Function "home-styling") — all AI calls go through it
+// ================================================================
+// ★ Paste the function URL here. Visitors use it automatically.
+//   e.g. https://YOUR-PROJECT.supabase.co/functions/v1/home-styling
+const SERVER_URL = '';
+const SERVER_TOKEN = ''; // optional — must match the HS_SITE_TOKEN secret
+
+const serverUrl = () => (store.get('malki_server_v1', {}).url || SERVER_URL || '').trim();
+const serverToken = () => (store.get('malki_server_v1', {}).token ?? SERVER_TOKEN ?? '');
+
+async function api(action, payload = {}, timeout = 240000) {
+  const url = serverUrl();
+  if (!url) throw Object.assign(new Error('לא הוגדר שרת'), { code: 'noserver' });
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (serverToken()) headers['x-site-token'] = serverToken();
+    const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(Object.assign({ action }, payload)), signal: ctrl.signal });
+    const txt = await r.text();
+    if (r.status === 401 && !/"ok"/.test(txt)) throw Object.assign(new Error('jwt'), { code: 'jwt' });
+    let d; try { d = JSON.parse(txt); } catch (e) { throw Object.assign(new Error('השרת החזיר תשובה לא צפויה (' + r.status + ').'), { code: 'badserver' }); }
+    if (!d.ok) throw Object.assign(new Error(d.error || d.message || 'שגיאה בשרת'), { code: d.code });
+    return d;
+  } catch (e) {
+    if (e.name === 'AbortError') throw Object.assign(new Error('הבקשה לקחה יותר מדי זמן'), { code: 'timeout' });
+    throw e;
+  } finally { clearTimeout(t); }
+}
+
+function explainError(err) {
+  const c = err.code, m = String(err.message || '');
+  if (c === 'noserver') return 'עדיין לא חובר שרת. לחצו על "חיבור AI" בראש העמוד.';
+  if (c === 'billing') return 'יצירת תמונות דורשת מפתח Gemini עם חיוב פעיל (Billing). שימו בשרת מפתח מפרויקט בתשלום. התוכנית עצמה עובדת גם בלי זה.';
+  if (c === 'rate') return 'Google הגבילה זמנית את מספר הבקשות. נסו שוב בעוד דקה.';
+  if (c === 'daily') return 'האתר הגיע למכסה היומית שלו. נסו שוב מחר.';
+  if (c === 'auth') return 'הסיסמה (HS_SITE_TOKEN) לא תואמת לשרת.';
+  if (c === 'jwt') return 'Supabase דורש התחברות לפונקציה. בהגדרות הפונקציה home-styling כבו את "Verify JWT" ופרסו מחדש.';
+  if (c === 'nokey' || c === 'badkey') return 'בשרת אין מפתח Gemini תקין. בדקו את הסוד GEMINI_API_KEY ב-Supabase.';
+  if (c === 'notfound') return 'אף מודל של Gemini לא נמצא. בדקו את HS_TEXT_MODEL / HS_IMAGE_MODEL בסודות של Supabase.';
+  if (c === 'timeout') return 'הבקשה לקחה יותר מדי זמן. נסו שוב, או העלו פחות תמונות.';
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'לא הצלחנו להגיע לשרת. בדקו שהכתובת נכונה ושהפונקציה פרוסה.';
+  return m;
+}
+
+const hasAI = () => !!serverUrl();
+function updateAiUI() {
+  $('ai-dot').className = 'w-2.5 h-2.5 rounded-full ' + (hasAI() ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500');
+  $('ai-label').textContent = hasAI() ? 'AI מחובר' : 'חיבור AI';
+  $('ai-banner').classList.toggle('hidden', hasAI());
+}
+function openAiSettings() {
+  const s = store.get('malki_server_v1', {});
+  $('srv-url').value = s.url || SERVER_URL; $('srv-token').value = s.token ?? SERVER_TOKEN;
+  $('ai-test').classList.add('hidden'); openModal('m-ai');
+}
+async function saveAi() {
+  const url = $('srv-url').value.trim(), token = $('srv-token').value.trim(), box = $('ai-test');
+  box.className = 'text-xs p-3 rounded-xl mb-3 bg-sand text-forest'; box.textContent = 'בודק חיבור לשרת...';
+  if (!/^https:\/\/.+\/functions\/v1\/[\w-]+\/?$/.test(url)) { box.className = 'text-xs p-3 rounded-xl mb-3 bg-amber-100 text-amber-900'; box.textContent = 'הכתובת צריכה להיות כתובת של פונקציה ב-Supabase, למשל https://xxxx.supabase.co/functions/v1/home-styling'; return; }
+  store.set('malki_server_v1', { url, token }); updateAiUI();
+  try {
+    const d = await api('ping', {}, 30000);
+    box.className = 'text-xs p-3 rounded-xl mb-3 bg-emerald-100 text-emerald-900';
+    box.innerHTML = `השרת מחובר ✓<br>מודל ניתוח: <b dir="ltr">${esc(d.textModel)}</b><br>מודל תמונה: <b dir="ltr">${esc(d.imageModel)}</b><br>שימוש היום: ${esc(d.usage?.plans)} תוכניות, ${esc(d.usage?.images)} הדמיות`;
+  } catch (e) {
+    box.className = 'text-xs p-3 rounded-xl mb-3 bg-red-100 text-red-900'; box.textContent = 'החיבור נכשל: ' + explainError(e);
+  }
+}
+function clearAi() { store.del('malki_server_v1'); $('srv-url').value = SERVER_URL; $('srv-token').value = ''; updateAiUI(); showToast('ההגדרה המקומית נמחקה.'); }
+
+// ================================================================
+// PLAN GENERATION
+// ================================================================
+function collectBrief() {
+  return {
+    room: ROOMS.find(r => r.key === S.room).name, style: S.style, budget: Math.max(0, +$('budget').value || 0),
+    dims: [$('dim-l').value, $('dim-w').value, $('dim-h').value].map(v => +v || 0),
+    keep: $('keep').value.trim(), life: S.life, problems: $('problems').value.trim(), goals: $('goals').value.trim()
+  };
+}
+const stripPlan = p => { const c = JSON.parse(JSON.stringify(p)); delete c._meta; return c; };
+function normalizePlan(p) {
+  p.room = p.room || {}; p.concept = p.concept || {}; p.layout = p.layout || []; p.shopping = p.shopping || [];
+  p.diy = p.diy || []; p.phases = p.phases || []; p.budget = p.budget || {}; p.tips = p.tips || [];
+  p.phases.forEach(ph => { ph.tasks = ph.tasks || []; });
+  p.shopping.forEach((s, i) => { s.id = s.id || 's' + (i + 1); s.qty = Math.max(1, +s.qty || 1); s.price_ils = Math.max(0, +s.price_ils || 0); s.x = clamp(+s.x || 50, 3, 97); s.y = clamp(+s.y || 50, 3, 97); });
+  p.layout.forEach(l => { l.x = clamp(+l.x || 50, 3, 97); l.y = clamp(+l.y || 50, 3, 97); });
+  return p;
+}
+function setStep(n) {
+  document.querySelectorAll('#loading-steps .step-dot').forEach((d, i) => {
+    d.classList.toggle('done', i < n); d.classList.toggle('active', i === n);
+    d.innerHTML = i < n ? '<i class="fa-solid fa-check"></i>' : String(i + 1);
+  });
+}
+const shrink = src => downscale(src, 1024, .8);
+
+async function generatePlan(mode) {   // mode: undefined | 'alt' | {refine:'...'}
+  if (S.busy) return;
+  if (!hasAI()) { openAiSettings(); showToast('כדי לבנות תוכנית לחדר שלכם צריך לחבר את השרת.', 'warn'); return; }
+  if (!S.images.length) { showToast('העלו קודם תמונה של החדר (או בחרו חדר הדגמה).', 'warn'); $('wizard').scrollIntoView({ behavior: 'smooth' }); return; }
+  const refine = mode && mode.refine;
+  if (mode === 'alt' && S.plan?.concept?.title) S.previousConcepts.push(S.plan.concept.title);
+  if (!mode) S.previousConcepts = [];
+
+  S.busy = true; $('go-btn').disabled = true;
+  $('loading-img').src = S.images[0];
+  $('loading-title').textContent = refine ? 'מעדכנת את התוכנית לפי הבקשה...' : mode === 'alt' ? 'בונה קונספט חלופי...' : 'האדריכלית הדיגיטלית עובדת...';
+  $('results').classList.add('hidden'); $('loading').classList.remove('hidden');
+  $('loading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setStep(0);
+  const t1 = setTimeout(() => setStep(1), 4000), t2 = setTimeout(() => setStep(2), 10000);
+
+  try {
+    const brief = collectBrief();
+    const images = await Promise.all(S.images.map(shrink));
+    const d = await api('plan', { brief, images, avoid: S.previousConcepts, refine: refine || '', previousPlan: refine ? stripPlan(S.plan) : null });
+    const plan = normalizePlan(d.plan);
+    plan._meta = { brief, created: new Date().toISOString() };
+    S.plan = plan; S.isDemo = false;
+    if (!refine) { S.progress = {}; S.bought = {}; S.unchecked = {}; S.projectId = 'p_' + Date.now(); }
+    S.afterImg = null; S.imgError = null;
+
+    clearTimeout(t1); clearTimeout(t2); setStep(3);
+    if ($('want-image').checked) await makeAfterImage(true);
+    setStep(4);
+    renderResults(); autosave();
+    $('loading').classList.add('hidden'); $('results').classList.remove('hidden');
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(refine ? 'התוכנית עודכנה!' : 'התוכנית מוכנה!');
+  } catch (e) {
+    console.error(e);
+    $('loading').classList.add('hidden');
+    if (S.plan) $('results').classList.remove('hidden');
+    showToast('לא הצלחנו לבנות תוכנית: ' + explainError(e), 'warn', 9000);
+  } finally {
+    clearTimeout(t1); clearTimeout(t2);
+    S.busy = false; $('go-btn').disabled = false;
+  }
+}
+
+// The supported image ratio closest to the room photo, so the "after" lines up with the "before"
+function nearestAspect(src) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const r = im.naturalWidth / im.naturalHeight;
+      const opts = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
+      res(opts.reduce((best, o) => { const [a, b] = o.split(':').map(Number); const [x, y] = best.split(':').map(Number); return Math.abs(a / b - r) < Math.abs(x / y - r) ? o : best; }, '4:3'));
+    };
+    im.onerror = () => res('4:3');
+    im.src = src;
+  });
+}
+
+async function makeAfterImage(silent) {
+  if (!hasAI() || !S.plan || !S.images.length) return;
+  const kept = (S.plan.room.existing_items || []).filter(i => /להשאיר|לחדש|להזיז/.test(i.recommendation)).map(i => i.name).join(', ');
+  const btn = $('img-btn'); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> מפיקה הדמיה...'; }
+  try {
+    const src = await shrink(S.images[0]);
+    const aspect = await nearestAspect(src);
+    const d = await api('image', { image: src, aspect, editPrompt: S.plan.image_edit_prompt_en || '', kept, palette: (S.plan.concept.palette || []).map(c => c.hex) });
+    // Same as the SeferSafe covers: the server sends {mime, data}, and the browser builds the image and waits for it to load
+    const im = await new Promise((ok, bad) => { const x = new Image(); x.onload = () => ok(x); x.onerror = () => bad(new Error('התמונה שהתקבלה לא נטענה')); x.src = `data:${d.mime};base64,${d.data}`; });
+    S.afterImg = im.src; S.imgError = null;
+  } catch (e) {
+    S.imgError = explainError(e);
+    if (!silent) showToast(S.imgError, 'warn', 9000);
+  }
+  if (!silent) { renderResults(); autosave(); }
+}
+
+// ================================================================
+// RESULTS RENDERING
+// ================================================================
+let activeTab = 'diag';
+function itemsTotal() { return (S.plan.shopping || []).filter(s => !S.unchecked[s.id]).reduce((a, s) => a + s.price_ils * s.qty, 0); }
+function boughtTotal() { return (S.plan.shopping || []).filter(s => S.bought[s.id]).reduce((a, s) => a + s.price_ils * s.qty, 0); }
+function progressPct() {
+  const tasks = []; (S.plan.phases || []).forEach((ph, i) => ph.tasks.forEach((_, j) => tasks.push(`ph${i}_${j}`)));
+  (S.plan.shopping || []).filter(s => !S.unchecked[s.id]).forEach(s => tasks.push('buy_' + s.id));
+  if (!tasks.length) return 0;
+  const done = tasks.filter(t => t.startsWith('buy_') ? S.bought[t.slice(4)] : S.progress[t]).length;
+  return Math.round(done / tasks.length * 100);
+}
+
+function renderResults() {
+  const P = S.plan, b = P._meta?.brief || collectBrief();
+  const R = $('results');
+  const pal = (P.concept.palette || []).map(c => `<div class="flex items-center gap-2"><span class="w-9 h-9 rounded-xl border border-sandDark shadow-sm shrink-0" style="background:${esc(c.hex)}"></span><div class="text-xs"><div class="font-bold text-forest">${esc(c.name)}</div><div class="text-muted">${esc(c.use)}</div></div></div>`).join('');
+  R.innerHTML = `
+  ${S.isDemo ? `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm no-print"><b>זו תוכנית לדוגמה</b>, שנבנתה לחדר ההדגמה. כדי לקבל תוכנית לחדר שלכם — העלו תמונה ולחצו "בניית התוכנית".</div>` : ''}
+  <div class="bg-forest text-cream rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-soft">
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+      <div class="flex-1">
+        <span class="text-xs font-bold text-goldLight tracking-wider">${esc(b.room)} • תקציב ${shekel(b.budget)} • ${esc(P.concept.style || b.style)}</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold mt-1">${esc(P.concept.title || 'התוכנית שלכם')}</h3>
+        <p class="text-cream/90 mt-3 leading-relaxed max-w-3xl">${esc(P.concept.idea)}</p>
+        <div class="flex flex-wrap gap-1.5 mt-3">${(P.concept.mood_words || []).map(w => `<span class="px-2.5 py-0.5 rounded-full bg-cream/10 border border-cream/20 text-xs">${esc(w)}</span>`).join('')}</div>
+      </div>
+      <div class="lg:w-72 shrink-0 bg-cream/5 rounded-2xl p-4 border border-cream/15 space-y-3">
+        <div class="flex justify-between text-sm"><span>סל הקניות</span><b>${shekel(itemsTotal())}</b></div>
+        <div class="flex justify-between text-sm"><span>כבר נקנה</span><b>${shekel(boughtTotal())}</b></div>
+        <div class="flex justify-between text-sm"><span>תקציב</span><b>${shekel(b.budget)}</b></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>התקדמות הביצוע</span><b>${progressPct()}%</b></div><div class="h-2 rounded-full bg-cream/15 overflow-hidden"><div class="h-full bg-gold" style="width:${progressPct()}%"></div></div></div>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-cream/15 no-print">
+      ${S.isDemo ? '' : `<button type="button" onclick="generatePlan('alt')" class="px-3.5 py-2 rounded-xl bg-cream/10 border border-cream/25 text-xs font-semibold hover:bg-cream/20"><i class="fa-solid fa-shuffle text-gold ml-1"></i>קונספט חלופי</button>`}
+      <button type="button" onclick="exportReport()" class="px-3.5 py-2 rounded-xl bg-cream/10 border border-cream/25 text-xs font-semibold hover:bg-cream/20"><i class="fa-solid fa-file-arrow-down text-gold ml-1"></i>הורדת תיק תוכנית (HTML)</button>
+      <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-cream/10 border border-cream/25 text-xs font-semibold hover:bg-cream/20"><i class="fa-solid fa-print text-gold ml-1"></i>הדפסה / PDF</button>
+      <button type="button" onclick="copyList()" class="px-3.5 py-2 rounded-xl bg-cream/10 border border-cream/25 text-xs font-semibold hover:bg-cream/20"><i class="fa-regular fa-copy text-gold ml-1"></i>העתקת רשימת קניות</button>
+      ${S.isDemo ? '' : `<button type="button" onclick="saveProject()" class="px-3.5 py-2 rounded-xl bg-gold text-forest text-xs font-bold hover:bg-goldLight"><i class="fa-solid fa-bookmark ml-1"></i>שמירה בפרויקטים</button>`}
+      <button type="button" onclick="openLead('בדיקת תוכנית על ידי אדריכלית')" class="px-3.5 py-2 rounded-xl bg-cream/10 border border-cream/25 text-xs font-semibold hover:bg-cream/20"><i class="fa-solid fa-user-check text-gold ml-1"></i>אדריכלית תבדוק את התוכנית</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 bg-white rounded-3xl border border-sandDark shadow-soft p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-sm font-bold text-forest"><i class="fa-solid fa-map-pin text-gold ml-1"></i>${S.afterImg ? 'לפני / אחרי — גררו להשוואה' : 'מפת התוכנית על התמונה שלכם'}</span>
+        <div class="flex gap-1.5 text-xs no-print">
+          <button type="button" id="pins-toggle" onclick="togglePins()" class="px-2.5 py-1 rounded-lg bg-sand text-forest font-semibold">הסתרת סימונים</button>
+        </div>
+      </div>
+      <div id="stage" class="ba relative w-full rounded-2xl overflow-hidden border border-sandDark bg-sand"></div>
+      <div class="mt-3 flex flex-wrap gap-3 text-[11px] text-muted"><span><span class="inline-block w-3 h-3 rounded-full bg-gold align-middle"></span> פריט לקנייה</span><span><span class="inline-block w-3 h-3 rounded-full bg-forest align-middle"></span> שינוי העמדה</span></div>
+      ${imageBox()}
+    </div>
+    <div class="lg:col-span-5 space-y-4">
+      <div class="bg-white rounded-3xl border border-sandDark shadow-card p-5">
+        <h4 class="font-bold text-forest mb-3"><i class="fa-solid fa-palette text-gold ml-1"></i>פלטת הגוונים</h4>
+        <div class="grid grid-cols-2 gap-3">${pal}</div>
+      </div>
+      <div class="bg-sand rounded-3xl border border-gold/40 p-5 no-print">
+        <h4 class="font-bold text-forest mb-2"><i class="fa-solid fa-comments text-gold ml-1"></i>בקשו שינוי בתוכנית</h4>
+        ${S.isDemo ? '<p class="text-xs text-muted">זמין בתוכנית אישית (עם מפתח Gemini).</p>' : `
+        <textarea id="refine-text" rows="2" placeholder="למשל: בלי שטיח כי יש ילדים קטנים, יותר אחסון, להוריד את התקציב ל-400 ₪..." class="w-full px-3 py-2 rounded-xl border border-sandDark text-sm focus:outline-none focus:border-forest"></textarea>
+        <div class="flex flex-wrap gap-1.5 mt-2">${['יותר אחסון','זול יותר','בלי קידוחים','יותר אור','בלי שטיח'].map(q => `<button type="button" onclick="$('refine-text').value='${q}'" class="text-[11px] px-2 py-0.5 rounded-md bg-white text-forest">${q}</button>`).join('')}</div>
+        <button type="button" onclick="doRefine()" class="mt-3 w-full py-2.5 rounded-xl bg-forest text-cream text-sm font-bold">עדכון התוכנית</button>`}
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl border border-sandDark shadow-soft">
+    <div class="flex flex-wrap gap-2 p-4 border-b border-sandDark no-print" id="tabs">
+      ${[['diag','אבחון החדר','fa-magnifying-glass-chart'],['layout','שינויי העמדה','fa-up-down-left-right'],['shop',`רשימת קניות (${P.shopping.length})`,'fa-cart-shopping'],['exec','שלבי ביצוע','fa-list-check'],['diy','עשה זאת בעצמך','fa-screwdriver-wrench'],['budget','תקציב וטיפים','fa-coins']]
+        .map(([k, l, ic]) => `<button type="button" onclick="showTab('${k}')" data-tab="${k}" class="tab-btn px-3.5 py-2 rounded-xl border border-sandDark text-sm font-semibold text-forest ${activeTab === k ? 'active' : ''}"><i class="fa-solid ${ic} ml-1 opacity-70"></i>${l}</button>`).join('')}
+    </div>
+    <div class="p-5 sm:p-7">
+      ${panel('diag', 'אבחון החדר', renderDiag())}
+      ${panel('layout', 'שינויי העמדה', renderLayout())}
+      ${panel('shop', 'רשימת קניות', renderShop())}
+      ${panel('exec', 'שלבי ביצוע', renderExec())}
+      ${panel('diy', 'עשה זאת בעצמך', renderDiy())}
+      ${panel('budget', 'תקציב וטיפים', renderBudget())}
+    </div>
+  </div>`;
+  renderStage();
+}
+const panel = (k, title, html) => `<div class="tab-panel ${activeTab === k ? '' : 'hidden'}" data-panel="${k}"><h3 class="hidden print:block font-serif text-2xl font-bold text-forest mb-3 mt-6">${title}</h3>${html}</div>`;
+function showTab(k) { activeTab = k; document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === k)); document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== k)); }
+
+function imageBox() {
+  if (S.isDemo) return '';
+  if (S.afterImg) return `<div class="mt-3 flex flex-wrap gap-2 no-print"><button type="button" id="img-btn" onclick="makeAfterImage(false)" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-rotate text-gold ml-1"></i>הדמיה חדשה</button><button type="button" onclick="downloadAfter()" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-download text-gold ml-1"></i>הורדת ההדמיה</button></div>`;
+  return `<div class="mt-4 p-4 rounded-2xl ${S.imgError ? 'bg-amber-50 border border-amber-300 text-amber-900' : 'bg-cream border border-sandDark text-forest'} text-xs no-print">
+    ${S.imgError ? `<b>ההדמיה לא נוצרה:</b> ${esc(S.imgError)}` : 'עדיין אין תמונת "אחרי".'}
+    <button type="button" id="img-btn" onclick="makeAfterImage(false)" class="mt-2 block px-3 py-2 rounded-xl bg-forest text-cream font-semibold"><i class="fa-solid fa-wand-magic-sparkles text-gold ml-1"></i>${S.imgError ? 'ניסיון חוזר' : 'הפקת הדמיה'}</button></div>`;
+}
+
+// ---------- stage (photo + pins, optional before/after) ----------
+let pinsVisible = true;
+function togglePins() { pinsVisible = !pinsVisible; $('pins-layer') && $('pins-layer').classList.toggle('hidden', !pinsVisible); $('pins-toggle').textContent = pinsVisible ? 'הסתרת סימונים' : 'הצגת סימונים'; }
+function renderStage() {
+  const stage = $('stage'); if (!stage) return;
+  const main = S.images[0] || sampleImages.living;
+  const probe = new Image();
+  probe.onload = () => { stage.style.aspectRatio = `${probe.naturalWidth} / ${probe.naturalHeight}`; };
+  probe.src = main;
+  const pins = [
+    ...(S.plan.shopping || []).map((s, i) => `<button type="button" onclick="focusItem('shop','${s.id}')" title="${esc(s.name)}" class="pin w-8 h-8 rounded-full ${S.unchecked[s.id] ? 'bg-gray-300 text-gray-600' : 'bg-gold text-forest'} font-bold text-xs border-2 border-white shadow-lg flex items-center justify-center" style="left:${s.x}%;top:${s.y}%">${i + 1}</button>`),
+    ...(S.plan.layout || []).map((l, i) => `<button type="button" onclick="focusItem('layout','lay${i}')" title="${esc(l.title)}" class="pin w-7 h-7 rounded-lg bg-forest text-gold font-bold text-[11px] border-2 border-white shadow-lg flex items-center justify-center" style="left:${l.x}%;top:${l.y}%">${String.fromCharCode(1488 + i)}</button>`)
+  ].join('');
+  stage.innerHTML = S.afterImg
+    ? `<img src="${S.afterImg}" class="absolute inset-0 w-full h-full object-cover" draggable="false" alt="אחרי" />
+       <div id="before-clip" class="absolute inset-0" style="clip-path:inset(0 0 0 50%)"><img src="${main}" class="w-full h-full object-cover" draggable="false" alt="לפני" /></div>
+       <div id="pins-layer" class="absolute inset-0 ${pinsVisible ? '' : 'hidden'}">${pins}</div>
+       <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-charcoal/80 text-cream text-xs pointer-events-none">לפני</span>
+       <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest/90 text-gold text-xs font-bold pointer-events-none">אחרי • AI</span>
+       <div id="ba-handle" class="absolute top-0 bottom-0 w-1 bg-gold pointer-events-none" style="left:50%"><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-forest text-cream border-2 border-gold flex items-center justify-center"><i class="fa-solid fa-arrows-left-right text-xs"></i></div></div>`
+    : `<img src="${main}" class="absolute inset-0 w-full h-full object-cover" alt="החדר שלכם" /><div id="pins-layer" class="absolute inset-0 ${pinsVisible ? '' : 'hidden'}">${pins}</div>`;
+  stage.style.cursor = S.afterImg ? 'ew-resize' : 'default';
+  if (S.afterImg) {
+    let drag = false;
+    const move = x => { const r = stage.getBoundingClientRect(); const p = clamp((x - r.left) / r.width * 100, 0, 100); $('before-clip').style.clipPath = `inset(0 0 0 ${p}%)`; $('ba-handle').style.left = p + '%'; };
+    stage.onpointerdown = e => { if (e.target.closest('.pin')) return; drag = true; stage.setPointerCapture(e.pointerId); move(e.clientX); };
+    stage.onpointermove = e => { if (drag) move(e.clientX); };
+    stage.onpointerup = stage.onpointercancel = () => { drag = false; };
+  } else { stage.onpointerdown = stage.onpointermove = stage.onpointerup = null; }
+}
+function focusItem(tab, id) {
+  showTab(tab);
+  const el = $('item-' + id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('ring-2', 'ring-gold'); setTimeout(() => el.classList.remove('ring-2', 'ring-gold'), 2000); }
+}
+
+// ---------- tab contents ----------
+const list = arr => (arr || []).map(x => `<li class="flex gap-2"><i class="fa-solid fa-circle text-[6px] text-gold mt-2"></i><span>${esc(x)}</span></li>`).join('');
+const recColor = r => /להשאיר/.test(r) ? 'bg-emerald-100 text-emerald-800' : /לחדש|להזיז/.test(r) ? 'bg-sky-100 text-sky-800' : /להחליף|להוציא/.test(r) ? 'bg-amber-100 text-amber-800' : 'bg-sand text-forest';
+
+function renderDiag() {
+  const r = S.plan.room;
+  return `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="space-y-4 text-sm leading-relaxed">
+      <p class="text-charcoal">${esc(r.summary)}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl bg-cream border border-sandDark"><div class="text-xs font-bold text-forest mb-1"><i class="fa-solid fa-ruler-combined text-gold ml-1"></i>גודל משוער</div>${esc(r.estimated_size)}</div>
+        <div class="p-3 rounded-xl bg-cream border border-sandDark"><div class="text-xs font-bold text-forest mb-1"><i class="fa-solid fa-sun text-gold ml-1"></i>אור</div>${esc(r.light)}</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900 mb-2">מה עובד טוב</div><ul class="space-y-1 text-xs">${list(r.strengths)}</ul></div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200"><div class="font-bold text-amber-900 mb-2">מה צריך לפתור</div><ul class="space-y-1 text-xs">${list(r.problems)}</ul></div>
+      </div>
+    </div>
+    <div>
+      <div class="font-bold text-forest mb-2 text-sm">מה זוהה בחדר ומה עושים עם זה</div>
+      <div class="space-y-2">${(r.existing_items || []).map(i => `<div class="p-3 rounded-xl border border-sandDark bg-white flex items-start justify-between gap-3 text-sm">
+        <div><div class="font-semibold text-forest">${esc(i.name)}</div><div class="text-xs text-muted">${esc(i.condition)}${i.note ? ' — ' + esc(i.note) : ''}</div></div>
+        <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold ${recColor(i.recommendation)}">${esc(i.recommendation)}</span></div>`).join('')}</div>
+    </div></div>`;
+}
+function renderLayout() {
+  if (!S.plan.layout.length) return '<p class="text-muted text-sm">אין שינויי העמדה בתוכנית הזו.</p>';
+  return `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${S.plan.layout.map((l, i) => `
+    <div id="item-lay${i}" class="p-5 rounded-2xl border border-sandDark bg-cream/60 transition">
+      <div class="flex items-center gap-2 mb-2"><span class="w-7 h-7 rounded-lg bg-forest text-gold text-xs font-bold flex items-center justify-center">${String.fromCharCode(1488 + i)}</span><b class="text-forest">${esc(l.title)}</b><span class="mr-auto text-[11px] text-muted">עלות: 0 ₪</span></div>
+      <p class="text-sm">${esc(l.action)}</p><p class="text-xs text-muted mt-2"><b>למה:</b> ${esc(l.reason)}</p></div>`).join('')}</div>`;
+}
+function renderShop() {
+  if (!S.plan.shopping.length) return '<p class="text-muted text-sm">בתוכנית הזו לא צריך לקנות כלום — הכל נעשה עם מה שיש בבית. ראו "שינויי העמדה" ו"עשה זאת בעצמך".</p>';
+  const prioCls = p => p === 'חובה' ? 'bg-forest text-cream' : p === 'מומלץ' ? 'bg-gold/20 text-forest' : 'bg-sand text-muted';
+  return `<p class="text-xs text-muted mb-4">הסירו סימון מפריט שלא תרצו לקנות, וסמנו "נקנה" כשהזמנתם. כל כפתור פותח חיפוש מוכן בחנות. המחירים הם הערכה.</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${S.plan.shopping.map((s, i) => {
+    const off = S.unchecked[s.id];
+    return `<div id="item-${s.id}" class="p-5 rounded-2xl border ${off ? 'border-gray-200 bg-gray-50 opacity-60' : S.bought[s.id] ? 'border-emerald-300 bg-emerald-50/50' : 'border-sandDark bg-cream/60'} flex flex-col gap-3 transition">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <input type="checkbox" class="chk mt-1" ${off ? '' : 'checked'} onchange="toggleItem('${s.id}')" title="כלול בתוכנית" />
+          <span class="w-6 h-6 rounded-full bg-gold text-forest text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+          <div><div class="font-bold text-forest leading-snug">${esc(s.name)}</div>
+            <div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${prioCls(s.priority)}">${esc(s.priority)}</span><span class="px-2 py-0.5 rounded-md text-[10px] bg-white border border-sandDark text-muted">${esc(s.category)}</span></div></div>
+        </div>
+        <div class="text-left shrink-0"><div class="font-serif text-xl font-bold text-forest">${shekel(s.price_ils * s.qty)}</div>${s.qty > 1 ? `<div class="text-[11px] text-muted">${s.qty} × ${shekel(s.price_ils)}</div>` : ''}</div>
+      </div>
+      <div class="text-xs space-y-1.5 leading-relaxed">
+        ${s.why ? `<div><b class="text-forest">למה:</b> ${esc(s.why)}</div>` : ''}
+        ${s.specs ? `<div><b class="text-forest">מפרט:</b> ${esc(s.specs)}</div>` : ''}
+        ${s.measure_tip ? `<div class="p-2 rounded-lg bg-white border border-sandDark"><i class="fa-solid fa-ruler text-gold ml-1"></i><b>לפני שקונים:</b> ${esc(s.measure_tip)}</div>` : ''}
+        ${s.placement ? `<div><b class="text-forest">מיקום:</b> ${esc(s.placement)}</div>` : ''}
+      </div>
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-sandDark/70">${storeLinks(s.query_en, s.query_he, true)}</div>
+      <label class="flex items-center gap-2 text-xs font-semibold text-forest"><input type="checkbox" class="chk" ${S.bought[s.id] ? 'checked' : ''} onchange="toggleBought('${s.id}')" /> נקנה / הוזמן</label>
+    </div>`; }).join('')}</div>`;
+}
+function renderExec() {
+  return `<div class="space-y-4">${S.plan.phases.map((ph, i) => {
+    const done = ph.tasks.filter((_, j) => S.progress[`ph${i}_${j}`]).length;
+    return `<div class="rounded-2xl border border-sandDark overflow-hidden">
+      <div class="flex items-center justify-between gap-3 p-4 bg-sand/60"><div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full ${done === ph.tasks.length && ph.tasks.length ? 'bg-gold text-forest' : 'bg-forest text-cream'} font-bold text-sm flex items-center justify-center">${done === ph.tasks.length && ph.tasks.length ? '<i class="fa-solid fa-check"></i>' : i + 1}</span><div><b class="text-forest">${esc(ph.title)}</b><div class="text-xs text-muted">${esc(ph.duration)}</div></div></div><span class="text-xs font-bold text-forest">${done}/${ph.tasks.length}</span></div>
+      <ul class="p-4 space-y-2">${ph.tasks.map((t, j) => `<li><label class="flex items-start gap-3 text-sm cursor-pointer"><input type="checkbox" class="chk mt-0.5" ${S.progress[`ph${i}_${j}`] ? 'checked' : ''} onchange="toggleTask('ph${i}_${j}')" /><span class="${S.progress[`ph${i}_${j}`] ? 'line-through text-muted' : ''}">${esc(t)}</span></label></li>`).join('')}</ul></div>`; }).join('')}</div>`;
+}
+function renderDiy() {
+  if (!S.plan.diy.length) return '<p class="text-muted text-sm">אין עבודות עשה-זאת-בעצמך בתוכנית הזו.</p>';
+  return `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">${S.plan.diy.map(d => `
+    <div class="p-5 rounded-2xl border border-sandDark bg-cream/60">
+      <div class="flex items-center justify-between gap-2"><b class="text-forest text-lg">${esc(d.title)}</b><span class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-sandDark">${esc(d.difficulty)} • ${esc(d.time)}</span></div>
+      <p class="text-xs text-muted mt-1">${esc(d.why)}</p>
+      <div class="grid grid-cols-2 gap-3 mt-3 text-xs">
+        <div><b class="text-forest">כלים:</b><div class="flex flex-wrap gap-1 mt-1">${(d.tools || []).map(t => `<a href="${STORES.google.url(t)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md bg-white border border-sandDark hover:border-forest">${esc(t)}</a>`).join('')}</div></div>
+        <div><b class="text-forest">חומרים:</b><div class="flex flex-wrap gap-1 mt-1">${(d.materials || []).map(t => `<a href="${STORES.google.url(t)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md bg-white border border-sandDark hover:border-forest">${esc(t)}</a>`).join('')}</div></div>
+      </div>
+      <ol class="mt-4 space-y-2 text-sm">${(d.steps || []).map((st, k) => `<li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-forest text-gold text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${k + 1}</span><span>${esc(st)}</span></li>`).join('')}</ol>
+    </div>`).join('')}</div>`;
+}
+function renderBudget() {
+  const b = S.plan._meta?.brief?.budget ?? collectBrief().budget;
+  const tot = itemsTotal(); const over = tot - b;
+  const cats = {}; S.plan.shopping.filter(s => !S.unchecked[s.id]).forEach(s => { cats[s.category] = (cats[s.category] || 0) + s.price_ils * s.qty; });
+  const maxC = Math.max(1, ...Object.values(cats));
+  return `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div>
+      <div class="p-5 rounded-2xl ${over > 0 ? 'bg-amber-50 border border-amber-300' : 'bg-emerald-50 border border-emerald-200'} mb-4">
+        <div class="flex justify-between text-sm"><span>סל נבחר</span><b>${shekel(tot)}</b></div>
+        <div class="flex justify-between text-sm"><span>תקציב</span><b>${shekel(b)}</b></div>
+        <div class="font-bold mt-2 ${over > 0 ? 'text-amber-900' : 'text-emerald-900'}">${over > 0 ? `חריגה של ${shekel(over)} — הסירו פריט "אופציונלי"` : `נשארו ${shekel(-over)} ביד`}</div>
+      </div>
+      <div class="space-y-2">${Object.entries(cats).map(([c, v]) => `<div class="text-xs"><div class="flex justify-between mb-1"><span>${esc(c)}</span><b>${shekel(v)}</b></div><div class="h-2 bg-sand rounded-full overflow-hidden"><div class="h-full bg-forest" style="width:${v / maxC * 100}%"></div></div></div>`).join('')}</div>
+    </div>
+    <div class="space-y-4 text-sm">
+      ${S.plan.budget.saving_tips?.length ? `<div class="p-4 rounded-2xl bg-cream border border-sandDark"><b class="text-forest">איך לחסוך</b><ul class="mt-2 space-y-1">${list(S.plan.budget.saving_tips)}</ul></div>` : ''}
+      ${S.plan.tips?.length ? `<div class="p-4 rounded-2xl bg-sand border border-gold/40"><b class="text-forest">טיפים מקצועיים</b><ul class="mt-2 space-y-1">${list(S.plan.tips)}</ul></div>` : ''}
+    </div></div>`;
+}
+
+function toggleItem(id) { S.unchecked[id] = !S.unchecked[id]; rerender(); }
+function toggleBought(id) { S.bought[id] = !S.bought[id]; rerender(); }
+function toggleTask(k) { S.progress[k] = !S.progress[k]; rerender(); }
+function rerender() { const y = window.scrollY; renderResults(); window.scrollTo(0, y); autosave(); }
+function doRefine() { const t = ($('refine-text').value || '').trim(); if (!t) { showToast('כתבו מה לשנות.', 'warn'); return; } generatePlan({ refine: t }); }
+
+// ================================================================
+// PERSISTENCE
+// ================================================================
+function downscale(src, maxW = 900, q = .75) {
+  return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.naturalWidth); const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }; i.onerror = () => res(null); i.src = src; });
+}
+async function snapshot() {
+  return { id: S.projectId, savedAt: new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }), room: S.room, style: S.style, life: S.life,
+    form: { budget: $('budget').value, l: $('dim-l').value, w: $('dim-w').value, h: $('dim-h').value, keep: $('keep').value, problems: $('problems').value, goals: $('goals').value },
+    images: await Promise.all(S.images.slice(0, 2).map(i => downscale(i))), after: await downscale(S.afterImg), imgError: S.imgError,
+    plan: S.plan, progress: S.progress, bought: S.bought, unchecked: S.unchecked };
+}
+let autosaveTimer = null;
+function autosave() {
+  if (S.isDemo || !S.plan) return;
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(async () => {
+    const snap = await snapshot();
+    if (!store.set('malki_current_v2', snap)) { snap.images = snap.images.slice(0, 1); snap.after = null; store.set('malki_current_v2', snap); }
+    const list = store.get('malki_projects_v2', []); const i = list.findIndex(p => p.id === S.projectId);
+    if (i > -1) { list[i] = snap; saveList(list); }
+  }, 600);
+}
+function saveList(list) { while (list.length && !store.set('malki_projects_v2', list)) list.pop(); updateProjBadge(); }
+async function saveProject() {
+  const snap = await snapshot(); const list = store.get('malki_projects_v2', []).filter(p => p.id !== snap.id);
+  list.unshift(snap); saveList(list.slice(0, 8)); showToast('נשמר בפרויקטים. ההתקדמות תתעדכן אוטומטית.');
+}
+function updateProjBadge() { $('proj-badge').textContent = store.get('malki_projects_v2', []).length; }
+function openProjects() {
+  const list = store.get('malki_projects_v2', []);
+  $('proj-list').innerHTML = list.length ? list.map((p, i) => `<div class="bg-white p-4 rounded-2xl border border-sandDark flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3"><img src="${p.after || p.images?.[0] || ''}" class="w-20 h-14 rounded-xl object-cover border border-sandDark" alt="" />
+    <div><div class="font-bold text-forest text-sm">${esc(p.plan?.concept?.title || '')}</div><div class="text-xs text-muted">${esc(ROOMS.find(r => r.key === p.room)?.name || '')} • ${esc(p.savedAt)}</div></div></div>
+    <div class="flex gap-2"><button type="button" onclick="loadProject(${i})" class="px-3 py-2 rounded-xl bg-forest text-cream text-xs font-semibold">פתיחה</button><button type="button" onclick="delProject(${i})" class="px-3 py-2 rounded-xl border border-sandDark text-red-600 text-xs">מחיקה</button></div></div>`).join('')
+    : '<div class="p-8 text-center bg-white rounded-2xl border border-sandDark text-sm text-muted">עדיין אין פרויקטים שמורים.</div>';
+  openModal('m-proj');
+}
+function loadProject(i) { const p = store.get('malki_projects_v2', [])[i]; if (p) { closeModal('m-proj'); restoreProject(p, true); } }
+function delProject(i) { const l = store.get('malki_projects_v2', []); l.splice(i, 1); saveList(l); openProjects(); }
+function restoreProject(p, scroll) {
+  S.projectId = p.id; S.room = p.room; S.style = p.style; S.life = p.life || []; S.images = (p.images || []).filter(Boolean); S.sampleKey = null;
+  S.afterImg = p.after; S.imgError = p.imgError; S.plan = p.plan; S.progress = p.progress || {}; S.bought = p.bought || {}; S.unchecked = p.unchecked || {}; S.isDemo = false;
+  const f = p.form || {}; $('budget').value = f.budget ?? 600; $('dim-l').value = f.l || ''; $('dim-w').value = f.w || ''; $('dim-h').value = f.h || ''; $('keep').value = f.keep || ''; $('problems').value = f.problems || ''; $('goals').value = f.goals || '';
+  renderChips(); syncBudget(); renderResults(); $('results').classList.remove('hidden');
+  if (scroll) $('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ================================================================
+// EXPORT
+// ================================================================
+async function exportReport() {
+  const P = S.plan, b = P._meta?.brief || collectBrief();
+  const img = await downscale(S.images[0] || sampleImages.living, 1000, .82), after = await downscale(S.afterImg, 1000, .82);
+  const shop = P.shopping.filter(s => !S.unchecked[s.id]);
+  const h = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><title>${esc(P.concept.title)} — תוכנית הלבשה</title>
+<style>body{font-family:Arial,sans-serif;background:#FAF8F5;color:#222;margin:0;padding:24px;line-height:1.6}.c{max-width:960px;margin:auto;background:#fff;border:1px solid #E3DBC9;border-radius:16px;padding:32px}
+h1{color:#1F3A32;margin:0}h2{color:#1F3A32;border-bottom:2px solid #B89B5E;padding-bottom:4px;margin-top:32px}.muted{color:#646866;font-size:13px}.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.imgs img{width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1F3A32;color:#fff;text-align:right;padding:8px}td{padding:8px;border-bottom:1px solid #E3DBC9;vertical-align:top}a{color:#1F3A32;font-weight:bold}.sw{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:middle;margin-left:6px;border:1px solid #ccc}
+.box{background:#F0EBE1;border-radius:8px;padding:12px;margin:8px 0}</style></head><body><div class="c">
+<h1>${esc(P.concept.title)}</h1><div class="muted">${esc(b.room)} • תקציב ${shekel(b.budget)} • משרד האדריכלות ועיצוב הפנים של מלכי יורמן</div>
+<div class="imgs"><div><b>החדר היום</b><img src="${img}"></div>${after ? `<div><b>הדמיה</b><img src="${after}"></div>` : ''}</div>
+<p>${esc(P.concept.idea)}</p><div>${(P.concept.palette || []).map(c => `<span style="margin-left:14px"><span class="sw" style="background:${esc(c.hex)}"></span>${esc(c.name)} — ${esc(c.use)}</span>`).join('')}</div>
+<h2>אבחון</h2><p>${esc(P.room.summary)}</p><div class="box"><b>לפתור:</b> ${(P.room.problems || []).map(esc).join(' • ')}</div>
+<h2>שינויי העמדה</h2>${P.layout.map((l, i) => `<p><b>${String.fromCharCode(1488 + i)}. ${esc(l.title)}</b> — ${esc(l.action)} <span class="muted">(${esc(l.reason)})</span></p>`).join('')}
+<h2>רשימת קניות</h2><table><tr><th>#</th><th>פריט ומפרט</th><th>כמות</th><th>עלות</th><th>חיפוש</th></tr>${shop.map((s, i) => `<tr><td>${i + 1}</td><td><b>${esc(s.name)}</b> ${S.bought[s.id] ? '✓ נקנה' : ''}<div class="muted">${esc(s.specs)}<br>מיקום: ${esc(s.placement)}${s.measure_tip ? '<br>לפני קנייה: ' + esc(s.measure_tip) : ''}</div></td><td>${s.qty}</td><td>${shekel(s.price_ils * s.qty)}</td><td>${s.query_en ? `<a href="${STORES.ali.url(s.query_en)}">עליאקספרס</a><br>` : ''}${s.query_he ? `<a href="${STORES.ikea.url(s.query_he)}">איקאה</a><br><a href="${STORES.zap.url(s.query_he)}">זאפ</a>` : ''}</td></tr>`).join('')}</table>
+<p><b>סה"כ: ${shekel(itemsTotal())}</b></p>
+<h2>שלבי ביצוע</h2>${P.phases.map((ph, i) => `<p><b>${i + 1}. ${esc(ph.title)}</b> <span class="muted">${esc(ph.duration)}</span></p><ul>${ph.tasks.map((t, j) => `<li>${S.progress[`ph${i}_${j}`] ? '☑' : '☐'} ${esc(t)}</li>`).join('')}</ul>`).join('')}
+${P.diy.length ? `<h2>עשה זאת בעצמך</h2>${P.diy.map(d => `<div class="box"><b>${esc(d.title)}</b> <span class="muted">${esc(d.difficulty)} • ${esc(d.time)}</span><div class="muted">כלים: ${(d.tools || []).map(esc).join(', ')} | חומרים: ${(d.materials || []).map(esc).join(', ')}</div><ol>${(d.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`).join('')}` : ''}
+${P.tips.length ? `<h2>טיפים</h2><ul>${P.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+</div></body></html>`;
+  const blob = new Blob([h], { type: 'text/html;charset=utf-8' }); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'tochnit-halbasha.html'; document.body.appendChild(a); a.click(); a.remove();
+  showToast('תיק התוכנית הורד.');
+}
+function downloadAfter() { const a = document.createElement('a'); a.href = S.afterImg; a.download = 'hadmaya.png'; document.body.appendChild(a); a.click(); a.remove(); }
+async function copyList() {
+  const items = S.plan.shopping.filter(s => !S.unchecked[s.id]);
+  const txt = `${S.plan.concept.title} — רשימת קניות\n\n` + items.map((s, i) => `${i + 1}. ${s.name} (${s.qty} יח') — ${shekel(s.price_ils * s.qty)}\n   מפרט: ${s.specs}\n   ${s.query_en ? 'עליאקספרס: ' + STORES.ali.url(s.query_en) : ''}`).join('\n\n') + `\n\nסה"כ: ${shekel(itemsTotal())}`;
+  try { await navigator.clipboard.writeText(txt); showToast('הרשימה הועתקה.'); } catch (e) { showToast('ההעתקה נחסמה בדפדפן.', 'warn'); }
+}
+
+// ================================================================
+// FINDER
+// ================================================================
+const HE_EN = { 'וילון':'curtain','וילונות':'curtains','מנורה':'lamp','מנורת':'lamp','שטיח':'rug','כרית':'pillow','כריות':'pillows','מראה':'mirror','מדף':'shelf','מדפים':'shelves','סלסלה':'basket','סלסלות':'baskets','ידית':'handle','ידיות':'handles','מפה':'tablecloth','מפת':'tablecloth','אגרטל':'vase','מסגרת':'frame','תמונה':'wall art','ספה':'sofa','כיסוי':'cover','כיסא':'chair','שולחן':'table','מיטה':'bed','מצעים':'bedding','ארון':'cabinet','שידה':'dresser','זהב':'gold','פליז':'brass','שחור':'black','לבן':'white','אפור':'grey','ירוק':'green','כחול':'blue','עץ':'wood','פשתן':'linen','קטיפה':'velvet','כותנה':'cotton','קיר':'wall','רצפה':'floor','תקרה':'ceiling','לד':'led','נטענת':'rechargeable','נטען':'rechargeable','אחסון':'storage','מתלה':'rack','וו':'hook','שעון':'clock','צמח':'artificial plant','עציץ':'plant pot','טפט':'wallpaper','נדבק':'self adhesive','מרפסת':'balcony','ילדים':'kids','מטבח':'kitchen','עגול':'round','גדול':'large','קטן':'small' };
+const localTranslate = t => t.split(/\s+/).map(w => HE_EN[w] || HE_EN[w.replace(/^[והבלמש]/, '')] || (/[֐-׿]/.test(w) ? '' : w)).filter(Boolean).join(' ') || 'home decor';
+async function runFinder() {
+  const q = $('find-input').value.trim(); if (!q) return;
+  const out = $('find-out'); out.classList.remove('hidden'); out.innerHTML = '<div class="text-sm text-muted">מכין חיפוש...</div>';
+  let en = localTranslate(q), he = q, tip = '';
+  if (hasAI()) { try { const j = await api('find', { text: q }, 40000); en = j.query_en || en; he = j.query_he || he; tip = j.tip || ''; } catch (e) {} }
+  out.innerHTML = `<div class="text-xs text-muted mb-2">חיפוש באנגלית: <b dir="ltr" class="text-forest">${esc(en)}</b></div>
+    <div class="flex flex-wrap gap-2">${storeLinks(en, he)}</div>
+    ${tip ? `<div class="mt-3 p-3 rounded-xl bg-sand text-sm"><i class="fa-solid fa-compass-drafting text-gold ml-1"></i>${esc(tip)}</div>` : ''}`;
+}
+
+// ================================================================
+// DEMO PLAN (sample living room)
+// ================================================================
+function loadDemo() {
+  S.images = [sampleImages.living]; S.sampleKey = 'living'; S.room = 'living'; S.afterImg = null; S.imgError = null;
+  S.progress = {}; S.bought = {}; S.unchecked = {}; S.isDemo = true; S.projectId = null;
+  S.plan = normalizePlan({
+    _meta: { brief: { room: 'סלון', budget: 600, style: 'נורדי מואר' } },
+    room: { summary: 'סלון בגודל בינוני עם חלון אחד בצד שמאל של הקיר האחורי. ספה אפורה ממוקמת מול הקיר, שידת טלוויזיה כהה בפינה הימנית ושולחן קפה קטן במרכז. הקירות בהירים והרצפה פרקט חום-דבש.', estimated_size: 'כ-4.2×3.6 מ\', תקרה כ-2.6 מ\'', light: 'אור יום טוב מחלון יחיד בצד שמאל. בערב יש כנראה רק תאורת תקרה, ולכן הצד הימני של החדר נשאר חשוך.',
+      existing_items: [{ name: 'ספה אפורה תלת-מושבית', condition: 'נראית במצב טוב', recommendation: 'להשאיר', note: 'הבסיס של הקונספט' }, { name: 'שידת טלוויזיה כהה', condition: 'כבדה ויזואלית ליד הקיר הבהיר', recommendation: 'לחדש', note: 'ידיות חדשות ותאורה עקיפה' }, { name: 'שולחן קפה', condition: 'קטן מדי ביחס לספה', recommendation: 'להזיז', note: 'למרכז הספה, 40–45 ס"מ ממנה' }],
+      strengths: ['אור טבעי טוב', 'רצפה חמה שמחממת את החלל', 'קירות נקיים שקל לעבוד איתם'], problems: ['הקירות ריקים, ולכן החדר מרגיש לא גמור', 'אין תאורת ערב בצד הימני', 'אין שטיח שיגדיר את אזור הישיבה', 'החלון נראה קטן כי הווילון נמוך'] },
+    concept: { title: 'שקט נורדי חמים', idea: 'שומרים על הספה ועל הבהירות של החדר ומוסיפים שלוש שכבות: טקסטיל רך בגווני זית ושמנת, תאורה חמה בגובה העיניים, ושטיח שמחבר את אזור הישיבה. המטרה היא סלון שמרגיש מוזמן ומסודר בלי לשנות את הרהיטים.', style: 'נורדי מואר', mood_words: ['רגוע', 'מואר', 'חמים', 'מסודר'],
+      palette: [{ name: 'שמנת', hex: '#F4F1EA', use: 'וילונות ושטיח' }, { name: 'ירוק זית', hex: '#5E7360', use: 'כריות ותמונה' }, { name: 'מרווה', hex: '#A9B5A2', use: 'כריות משניות' }, { name: 'פליז', hex: '#B89B5E', use: 'מסגרות וידיות' }] },
+    layout: [{ title: 'שולחן הקפה למרכז', action: 'הזיזו את השולחן כך שיעמוד במרכז הספה, 40–45 ס"מ ממנה.', reason: 'נוח להגיע אליו מכל מושב, ונשאר מעבר פתוח.', x: 47, y: 77 }, { title: 'לפנות את השידה', action: 'השאירו על השידה רק שלושה פריטים: אגרטל, ערימת ספרים ומנורה קטנה.', reason: 'פחות עומס ויזואלי בפינה הכהה.', x: 74, y: 62 }],
+    shopping: [
+      { name: 'וילון פשתן חצי-שקוף (זוג)', category: 'טקסטיל', why: 'מגביה את החלון ומרכך את האור', specs: 'שמנת, 140×260 ס"מ לכל כנף, עם לולאות', measure_tip: 'מדדו מהתקרה עד 1 ס"מ מעל הרצפה', qty: 1, price_ils: 120, priority: 'חובה', query_en: 'sheer faux linen curtains cream 260cm', query_he: 'וילון פשתן שמנת', placement: 'מוט 10 ס"מ מתחת לתקרה, 20 ס"מ רחב יותר מכל צד של החלון', x: 20, y: 35 },
+      { name: 'ציפיות כריות 45×45', category: 'טקסטיל', why: 'מכניסות את הפלטה לספה', specs: '2 בזית, 1 במרווה, בד פשתן רחיץ', measure_tip: '', qty: 3, price_ils: 18, priority: 'חובה', query_en: 'linen throw pillow cover 45x45 olive', query_he: 'ציפית כרית פשתן 45', placement: 'כריות הזית בקצוות הספה, המרווה במרכז', x: 32, y: 57 },
+      { name: 'שטיח שטוח רחיץ', category: 'טקסטיל', why: 'מגדיר את אזור הישיבה', specs: '160×230 ס"מ, שמנת עם קו זית', measure_tip: 'השטיח צריך להיות רחב מהספה ב-20 ס"מ לפחות', qty: 1, price_ils: 220, priority: 'מומלץ', query_en: 'washable flatweave rug 160x230 cream', query_he: 'שטיח רחיץ 160x230', placement: 'הרגליים הקדמיות של הספה על השטיח', x: 52, y: 86 },
+      { name: 'סט 3 תמונות נוף ממוסגרות', category: 'נוי', why: 'ממלא את הקיר הריק', specs: 'מסגרת עץ דקה, 30×40 ס"מ, צמחייה ונוף', measure_tip: 'מרכז הקבוצה בגובה 150 ס"מ', qty: 1, price_ils: 90, priority: 'מומלץ', query_en: 'botanical framed wall art set of 3 30x40', query_he: 'סט תמונות בוטניות ממוסגרות', placement: 'מעל הספה, 25 ס"מ מעל המשענת', x: 47, y: 30 },
+      { name: 'מנורת קיר נטענת', category: 'תאורה', why: 'אור ערב לצד הימני של החדר, בלי חיווט', specs: 'LED חם 3000K, פליז מוברש, נטענת USB', measure_tip: '', qty: 1, price_ils: 75, priority: 'אופציונלי', query_en: 'rechargeable wall sconce brass warm led', query_he: 'מנורת קיר נטענת', placement: 'מעל השידה, בגובה 160 ס"מ', x: 78, y: 34 }],
+    diy: [{ title: 'חידוש ידיות השידה', why: 'מרענן את השידה הכהה ב-20 דקות', time: '20 דקות', difficulty: 'קל', tools: ['מברג פיליפס', 'סרט מדידה'], materials: ['ידיות פליז 128 מ"מ'], steps: ['מדדו את המרחק בין הברגים של הידית הקיימת', 'קנו ידיות באותו מרחק — כך לא תצטרכו לקדוח', 'פרקו את הישנות והבריגו את החדשות'] }],
+    phases: [{ title: 'הכנה ומדידות', duration: 'יום 1', tasks: ['לצלם את החדר ולמדוד את החלון והקיר מעל הספה', 'לפנות את השידה', 'להזיז את שולחן הקפה'] }, { title: 'הזמנות', duration: 'יום 1–2', tasks: ['להזמין קודם את מה שמגיע מחו"ל (וילון, ציפיות) — 2–4 שבועות', 'להזמין את השטיח בארץ'] }, { title: 'התקנות', duration: 'כשהמשלוחים מגיעים', tasks: ['להתקין מוט גבוה ולתלות את הווילון', 'לתלות את התמונות לפי תבנית נייר', 'להתקין את מנורת הקיר'] }, { title: 'סטיילינג סופי', duration: 'שעה', tasks: ['לפרוס את השטיח ולסדר את הכריות', 'לצלם "אחרי" להשוואה'] }],
+    budget: { saving_tips: ['להזמין את הציפיות והווילון באותה הזמנה כדי לחסוך במשלוח', 'את התמונות אפשר להדפיס בבית דפוס ולשים במסגרות פשוטות'] },
+    tips: ['תמיד לתלות וילון גבוה ורחב מהחלון', 'שלוש שכבות תאורה: תקרה, גובה עיניים, ונקודתית']
+  });
+  renderChips(); renderResults();
+  $('results').classList.remove('hidden'); $('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ================================================================
+// MODALS, LEADS, TOASTS
+// ================================================================
+function openModal(id) { const m = $(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeModal(id) { const m = $(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+function openLead(t) { $('lead-title').textContent = t; openModal('m-lead'); }
+async function submitLead(e) {
+  e.preventDefault(); const fd = new FormData(e.target);
+  const lead = { topic: $('lead-title').textContent, name: fd.get('name'), phone: fd.get('phone'), notes: fd.get('notes'), plan: fd.get('attach') && S.plan ? S.plan.concept?.title : '', at: new Date().toISOString() };
+  const all = store.get('malki_leads', []); all.push(lead); store.set('malki_leads', all);
+  if (hasAI()) { try { await api('lead', { lead }, 30000); } catch (err) { console.warn('lead', err); } }
+  e.target.reset(); closeModal('m-lead'); showToast('תודה! הפנייה התקבלה ונחזור אליכם בהקדם.');
+}
+function showToast(msg, type, ms) {
+  const t = document.createElement('div'); const w = type === 'warn';
+  t.className = `${w ? 'bg-amber-50 text-amber-900 border-amber-400' : 'bg-forest text-cream border-gold/60'} px-5 py-3.5 rounded-2xl shadow-xl border text-sm flex items-start gap-2.5 pointer-events-auto transition-all duration-300 max-w-sm`;
+  t.innerHTML = `<i class="fa-solid ${w ? 'fa-circle-exclamation text-amber-600' : 'fa-circle-check text-gold'} mt-0.5"></i><span></span>`;
+  t.querySelector('span').textContent = msg; $('toasts').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, ms || (w ? 6000 : 3500));
+}
+</script>
+</body>
+</html>
