@@ -644,14 +644,32 @@ const SERVER_TOKEN = ''; // optional — must match the HS_SITE_TOKEN secret
 const serverUrl = () => (store.get('malki_server_v1', {}).url || SERVER_URL || '').trim();
 const serverToken = () => (store.get('malki_server_v1', {}).token ?? SERVER_TOKEN ?? '');
 
-async function api(action, payload = {}, timeout = 240000) {
+// dataURL → real image file (Blob)
+function dataUrlToBlob(src) {
+  const m = /^data:(.*?);base64,(.*)$/.exec(src);
+  const bin = atob(m[2]); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Blob([u], { type: m[1] || 'image/jpeg' });
+}
+
+// photos (optional): room images, uploaded as regular image files — not as base64 text
+async function api(action, payload = {}, timeout = 240000, photos = []) {
   const url = serverUrl();
   if (!url) throw Object.assign(new Error('לא הוגדר שרת'), { code: 'noserver' });
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const headers = { 'Content-Type': 'application/json' };
+    const headers = {};
     if (serverToken()) headers['x-site-token'] = serverToken();
-    const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(Object.assign({ action }, payload)), signal: ctrl.signal });
+    let body;
+    if (photos.length) {
+      body = new FormData();
+      body.append('payload', JSON.stringify(Object.assign({ action }, payload)));
+      photos.slice(0, 4).forEach((src, i) => body.append('photo' + i, dataUrlToBlob(src), `room-${i + 1}.jpg`));
+    } else {
+      headers['Content-Type'] = 'application/json';
+      body = JSON.stringify(Object.assign({ action }, payload));
+    }
+    const r = await fetch(url, { method: 'POST', headers, body, signal: ctrl.signal });
     const txt = await r.text();
     if (r.status === 401 && !/"ok"/.test(txt)) throw Object.assign(new Error('jwt'), { code: 'jwt' });
     let d; try { d = JSON.parse(txt); } catch (e) { throw Object.assign(new Error('השרת החזיר תשובה לא צפויה (' + r.status + ').'), { code: 'badserver' }); }
@@ -750,7 +768,7 @@ async function generatePlan(mode) {   // mode: undefined | 'alt' | {refine:'...'
   try {
     const brief = collectBrief();
     const images = await Promise.all(S.images.map(shrink));
-    const d = await api('plan', { brief, images, avoid: S.previousConcepts, refine: refine || '', previousPlan: refine ? stripPlan(S.plan) : null });
+    const d = await api('plan', { brief, avoid: S.previousConcepts, refine: refine || '', previousPlan: refine ? stripPlan(S.plan) : null }, undefined, images);
     const plan = normalizePlan(d.plan);
     plan._meta = { brief, created: new Date().toISOString() };
     S.plan = plan; S.isDemo = false;
@@ -796,7 +814,7 @@ async function makeAfterImage(silent) {
   try {
     const src = await shrink(S.images[0]);
     const aspect = await nearestAspect(src);
-    const d = await api('image', { image: src, aspect, editPrompt: S.plan.image_edit_prompt_en || '', kept, palette: (S.plan.concept.palette || []).map(c => c.hex) });
+    const d = await api('image', { aspect, editPrompt: S.plan.image_edit_prompt_en || '', kept, palette: (S.plan.concept.palette || []).map(c => c.hex) }, undefined, [src]);
     // Same as the SeferSafe covers: the server sends {mime, data}, and the browser builds the image and waits for it to load
     const im = await new Promise((ok, bad) => { const x = new Image(); x.onload = () => ok(x); x.onerror = () => bad(new Error('התמונה שהתקבלה לא נטענה')); x.src = `data:${d.mime};base64,${d.data}`; });
     S.afterImg = im.src; S.imgError = null;
