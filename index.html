@@ -638,7 +638,7 @@ function renderThumbs() {
 // ================================================================
 // ★ Paste the function URL here. Visitors use it automatically.
 //   e.g. https://YOUR-PROJECT.supabase.co/functions/v1/home-styling
-const SERVER_URL = 'https://xkbzkzjbhodvakhpujus.supabase.co/functions/v1/book-api?service=home-styling';
+const SERVER_URL = '';
 const SERVER_TOKEN = ''; // optional — must match the HS_SITE_TOKEN secret
 
 const serverUrl = () => (store.get('malki_server_v1', {}).url || SERVER_URL || '').trim();
@@ -691,6 +691,7 @@ function explainError(err) {
   if (c === 'jwt') return 'Supabase דורש התחברות לפונקציה. בהגדרות הפונקציה home-styling כבו את "Verify JWT" ופרסו מחדש.';
   if (c === 'nokey' || c === 'badkey') return 'בשרת אין מפתח Gemini תקין. בדקו את הסוד GEMINI_API_KEY ב-Supabase.';
   if (c === 'notfound') return 'אף מודל של Gemini לא נמצא. בדקו את HS_TEXT_MODEL / HS_IMAGE_MODEL בסודות של Supabase.';
+  if (c === 'storage') return 'ההדמיה נוצרה אבל לא נשמרה בשרת: ' + m;
   if (c === 'timeout') return 'הבקשה לקחה יותר מדי זמן. נסו שוב, או העלו פחות תמונות.';
   if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'לא הצלחנו להגיע לשרת. בדקו שהכתובת נכונה ושהפונקציה פרוסה.';
   return m;
@@ -710,7 +711,7 @@ function openAiSettings() {
 async function saveAi() {
   const url = $('srv-url').value.trim(), token = $('srv-token').value.trim(), box = $('ai-test');
   box.className = 'text-xs p-3 rounded-xl mb-3 bg-sand text-forest'; box.textContent = 'בודק חיבור לשרת...';
-  if (!/^https:\/\/[^/?#]+\/functions\/v1\/[\w-]+\/?(?:\?service=home-styling)?$/.test(url)) { box.className = 'text-xs p-3 rounded-xl mb-3 bg-amber-100 text-amber-900'; box.textContent = 'הכתובת צריכה להיות כתובת של פונקציה ב-Supabase, למשל https://xxxx.supabase.co/functions/v1/home-styling'; return; }
+  if (!/^https:\/\/.+\/functions\/v1\/[\w-]+\/?$/.test(url)) { box.className = 'text-xs p-3 rounded-xl mb-3 bg-amber-100 text-amber-900'; box.textContent = 'הכתובת צריכה להיות כתובת של פונקציה ב-Supabase, למשל https://xxxx.supabase.co/functions/v1/home-styling'; return; }
   store.set('malki_server_v1', { url, token }); updateAiUI();
   try {
     const d = await api('ping', {}, 30000);
@@ -815,9 +816,10 @@ async function makeAfterImage(silent) {
     const src = await shrink(S.images[0]);
     const aspect = await nearestAspect(src);
     const d = await api('image', { aspect, editPrompt: S.plan.image_edit_prompt_en || '', kept, palette: (S.plan.concept.palette || []).map(c => c.hex) }, undefined, [src]);
-    // Same as the SeferSafe covers: the server sends {mime, data}, and the browser builds the image and waits for it to load
-    const im = await new Promise((ok, bad) => { const x = new Image(); x.onload = () => ok(x); x.onerror = () => bad(new Error('התמונה שהתקבלה לא נטענה')); x.src = `data:${d.mime};base64,${d.data}`; });
-    S.afterImg = im.src; S.imgError = null;
+    // The server saves the image as a real file for 2 days and sends its link (or, without storage, {mime, data})
+    const url = d.url || `data:${d.mime};base64,${d.data}`;
+    await new Promise((ok, bad) => { const x = new Image(); if (d.url) x.crossOrigin = 'anonymous'; x.onload = () => ok(x); x.onerror = () => bad(new Error('התמונה שהתקבלה לא נטענה')); x.src = url; });
+    S.afterImg = url; S.imgError = null;
   } catch (e) {
     S.imgError = explainError(e);
     if (!silent) showToast(S.imgError, 'warn', 9000);
@@ -918,7 +920,7 @@ function showTab(k) { activeTab = k; document.querySelectorAll('.tab-btn').forEa
 
 function imageBox() {
   if (S.isDemo) return '';
-  if (S.afterImg) return `<div class="mt-3 flex flex-wrap gap-2 no-print"><button type="button" id="img-btn" onclick="makeAfterImage(false)" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-rotate text-gold ml-1"></i>הדמיה חדשה</button><button type="button" onclick="downloadAfter()" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-download text-gold ml-1"></i>הורדת ההדמיה</button></div>`;
+  if (S.afterImg) return `<p class="mt-3 text-[11px] text-muted no-print"><i class="fa-regular fa-clock text-gold ml-1"></i>ההדמיה שמורה בשרת ליומיים. כדי לשמור אותה לתמיד — הורידו אותה או שמרו את הפרויקט.</p><div class="mt-2 flex flex-wrap gap-2 no-print"><button type="button" id="img-btn" onclick="makeAfterImage(false)" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-rotate text-gold ml-1"></i>הדמיה חדשה</button><button type="button" onclick="downloadAfter()" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-semibold"><i class="fa-solid fa-download text-gold ml-1"></i>הורדת ההדמיה</button></div>`;
   return `<div class="mt-4 p-4 rounded-2xl ${S.imgError ? 'bg-amber-50 border border-amber-300 text-amber-900' : 'bg-cream border border-sandDark text-forest'} text-xs no-print">
     ${S.imgError ? `<b>ההדמיה לא נוצרה:</b> ${esc(S.imgError)}` : 'עדיין אין תמונת "אחרי".'}
     <button type="button" id="img-btn" onclick="makeAfterImage(false)" class="mt-2 block px-3 py-2 rounded-xl bg-forest text-cream font-semibold"><i class="fa-solid fa-wand-magic-sparkles text-gold ml-1"></i>${S.imgError ? 'ניסיון חוזר' : 'הפקת הדמיה'}</button></div>`;
@@ -1068,7 +1070,16 @@ function doRefine() { const t = ($('refine-text').value || '').trim(); if (!t) {
 // PERSISTENCE
 // ================================================================
 function downscale(src, maxW = 900, q = .75) {
-  return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.naturalWidth); const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }; i.onerror = () => res(null); i.src = src; });
+  return new Promise(res => {
+    if (!src) return res(null);
+    const i = new Image();
+    if (/^https?:/.test(src)) i.crossOrigin = 'anonymous'; // image from the server (2-day link)
+    i.onload = () => {
+      try { const s = Math.min(1, maxW / i.naturalWidth); const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }
+      catch (e) { res(null); }
+    };
+    i.onerror = () => res(null); i.src = src;
+  });
 }
 async function snapshot() {
   return { id: S.projectId, savedAt: new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }), room: S.room, style: S.style, life: S.life,
@@ -1139,7 +1150,12 @@ ${P.tips.length ? `<h2>טיפים</h2><ul>${P.tips.map(t => `<li>${esc(t)}</li>`
   a.href = URL.createObjectURL(blob); a.download = 'tochnit-halbasha.html'; document.body.appendChild(a); a.click(); a.remove();
   showToast('תיק התוכנית הורד.');
 }
-function downloadAfter() { const a = document.createElement('a'); a.href = S.afterImg; a.download = 'hadmaya.png'; document.body.appendChild(a); a.click(); a.remove(); }
+async function downloadAfter() {
+  let href = S.afterImg, temp = false;
+  if (/^https?:/.test(href)) { try { href = URL.createObjectURL(await (await fetch(href)).blob()); temp = true; } catch (e) { window.open(S.afterImg, '_blank', 'noopener'); return; } }
+  const a = document.createElement('a'); a.href = href; a.download = 'hadmaya.png'; document.body.appendChild(a); a.click(); a.remove();
+  if (temp) setTimeout(() => URL.revokeObjectURL(href), 2000);
+}
 async function copyList() {
   const items = S.plan.shopping.filter(s => !S.unchecked[s.id]);
   const txt = `${S.plan.concept.title} — רשימת קניות\n\n` + items.map((s, i) => `${i + 1}. ${s.name} (${s.qty} יח') — ${shekel(s.price_ils * s.qty)}\n   מפרט: ${s.specs}\n   ${s.query_en ? 'עליאקספרס: ' + STORES.ali.url(s.query_en) : ''}`).join('\n\n') + `\n\nסה"כ: ${shekel(itemsTotal())}`;
@@ -1213,7 +1229,3 @@ function showToast(msg, type, ms) {
 </script>
 </body>
 </html>
-
-<!-- Injection By NetFree -->
-<script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A9%D7%9C%D7%95%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%2C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%9C%D7%97%D7%A1%D7%95%D7%9D%20%D7%90%D7%95%D7%AA%D7%9F%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Allow%20images%20on%20private%20sites%20to%20be%20sent%20for%20review%2C%20instead%20of%20blocking%20them%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
-<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
