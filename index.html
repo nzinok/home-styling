@@ -818,7 +818,7 @@ async function makeAfterImage(silent) {
     const d = await api('image', { aspect, editPrompt: S.plan.image_edit_prompt_en || '', kept, palette: (S.plan.concept.palette || []).map(c => c.hex) }, undefined, [src]);
     // The server saves the image as a real file for 2 days and sends its link (or, without storage, {mime, data})
     const url = d.url || `data:${d.mime};base64,${d.data}`;
-    await new Promise((ok, bad) => { const x = new Image(); if (d.url) x.crossOrigin = 'anonymous'; x.onload = () => ok(x); x.onerror = () => bad(new Error('התמונה שהתקבלה לא נטענה')); x.src = url; });
+    await new Promise((ok, bad) => { const x = new Image(); x.onload = () => ok(x); x.onerror = () => bad(new Error('ההדמיה נוצרה, אבל הדפדפן לא הצליח להציג אותה. ייתכן שמסנן הרשת עצר את התמונה.')); x.src = url; });
     S.afterImg = url; S.imgError = null;
   } catch (e) {
     S.imgError = explainError(e);
@@ -1078,7 +1078,8 @@ function downscale(src, maxW = 900, q = .75) {
       try { const s = Math.min(1, maxW / i.naturalWidth); const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }
       catch (e) { res(null); }
     };
-    i.onerror = () => res(null); i.src = src;
+    // If the server image can't be copied (no CORS permission), keep its link instead (valid for 2 days)
+    i.onerror = () => res(/^https?:/.test(src) ? src : null); i.src = src;
   });
 }
 async function snapshot() {
